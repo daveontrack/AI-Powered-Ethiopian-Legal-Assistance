@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { Protected } from "@/features/auth/protected";
-import { Header } from "@/components/layout/header";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 
 export default function AdminPage() {
@@ -10,9 +9,7 @@ export default function AdminPage() {
 
   return (
     <Protected roles={["admin", "super_admin"]}>
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="container mx-auto flex-1 px-4 py-8">
+      <div>
         <h1 className="mb-2 text-2xl font-bold">{t("title")}</h1>
         <p className="mb-6 text-sm text-muted-foreground">{t("webOnly")}</p>
         <div className="grid gap-4 md:grid-cols-3">
@@ -44,8 +41,7 @@ export default function AdminPage() {
             </CardContent>
           </Card>
         </div>
-      </main>
-    </div>
+      </div>
     </Protected>
   );
 }

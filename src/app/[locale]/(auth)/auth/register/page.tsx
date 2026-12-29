@@ -7,7 +7,6 @@ import { z } from "zod";
 import { useAuth } from "@/features/auth/auth-context";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
-import { Header } from "@/components/layout/header";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,10 +50,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="container mx-auto flex flex-1 items-center justify-center px-4 py-8">
-        <Card className="w-full max-w-md">
+    <Card className="w-full max-w-md">
           <CardHeader>
             <CardTitle>Register</CardTitle>
             <CardDescription>Mock registration. No real account is created.</CardDescription>
@@ -100,7 +96,5 @@ export default function RegisterPage() {
             </form>
           </CardContent>
         </Card>
-      </main>
-    </div>
   );
 }

@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { Protected } from "@/features/auth/protected";
-import { Header } from "@/components/layout/header";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -13,9 +12,7 @@ export default function LawyerPage() {
 
   return (
     <Protected roles={["lawyer", "lawyer_pending", "admin", "super_admin"]}>
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="container mx-auto flex-1 px-4 py-8">
+      <div>
         <h1 className="mb-6 text-2xl font-bold">{t("workspace")}</h1>
         <p className="mb-6 text-sm text-muted-foreground">{t("verifiedOnly")}</p>
         <div className="grid gap-4 md:grid-cols-3">
@@ -48,8 +45,7 @@ export default function LawyerPage() {
             </CardContent>
           </Card>
         </div>
-      </main>
-    </div>
+      </div>
     </Protected>
   );
 }

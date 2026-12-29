@@ -1,13 +1,12 @@
 "use client";
 
-import { Protected } from "@/features/auth/protected";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { Header } from "@/components/layout/header";
+import { Protected } from "@/features/auth/protected";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { listCases } from "@/services/cases.service";
 import { Badge } from "@/components/ui/badge";
+import { listCases } from "@/services/cases.service";
 
 export default function CasesPage() {
   const t = useTranslations("nav");
@@ -18,9 +17,7 @@ export default function CasesPage() {
 
   return (
     <Protected roles={["lawyer", "lawyer_pending", "admin", "super_admin"]}>
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="container mx-auto flex-1 px-4 py-8">
+      <div>
         <div className="mb-6 flex items-center justify-between">
           <h1 className="text-2xl font-bold">{t("cases")}</h1>
           <Button onClick={() => refetch()}>Refresh</Button>
@@ -50,8 +47,7 @@ export default function CasesPage() {
             </Card>
           ))}
         </div>
-      </main>
-    </div>
+      </div>
     </Protected>
   );
 }
