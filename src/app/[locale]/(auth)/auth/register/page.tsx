@@ -23,10 +23,11 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 export default function RegisterPage() {
-  const { register: registerUser } = useAuth();
+  const { register: registerUser, isMockMode } = useAuth();
   const router = useRouter();
   const locale = useLocale();
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -41,11 +42,16 @@ export default function RegisterPage() {
 
   async function onSubmit(values: Values) {
     setError(null);
+    setNotice(null);
     try {
-      const u = await registerUser(values.email, values.password, values.role);
-      router.push(`/${locale}${u.role === "lawyer_pending" ? "/lawyer" : ""}`);
-    } catch {
-      setError("Registration failed (mock).");
+      const result = await registerUser(values.email, values.password, values.role);
+      if (result.requiresEmailConfirmation) {
+        setNotice(`We sent a confirmation link to ${values.email}. Open the link, then sign in.`);
+        return;
+      }
+      router.push(`/${locale}${result.user.role === "lawyer_pending" ? "/lawyer" : ""}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Registration failed. Try again.");
     }
   }
 
@@ -53,9 +59,21 @@ export default function RegisterPage() {
     <Card className="w-full max-w-md">
           <CardHeader>
             <CardTitle>Register</CardTitle>
-            <CardDescription>Mock registration. No real account is created.</CardDescription>
+            <CardDescription>
+              {isMockMode
+                ? "Demo registration. No real account is created."
+                : "Create an account with your email address."}
+            </CardDescription>
           </CardHeader>
           <CardContent>
+            {notice && (
+              <div className="mb-4 space-y-2 rounded-md border bg-muted/40 p-3 text-sm">
+                <p>{notice}</p>
+                <a href={`/${locale}/auth/sign-in`} className="text-primary underline">
+                  Go to sign in
+                </a>
+              </div>
+            )}
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>

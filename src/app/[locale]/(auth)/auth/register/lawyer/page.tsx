@@ -21,10 +21,11 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 export default function LawyerRegisterPage() {
-  const { register: registerUser } = useAuth();
+  const { register: registerUser, isMockMode } = useAuth();
   const router = useRouter();
   const locale = useLocale();
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -33,11 +34,18 @@ export default function LawyerRegisterPage() {
 
   async function onSubmit(values: Values) {
     setError(null);
+    setNotice(null);
     try {
-      await registerUser(values.email, values.password, "lawyer");
+      const result = await registerUser(values.email, values.password, "lawyer");
+      if (result.requiresEmailConfirmation) {
+        setNotice(
+          `We sent a confirmation link to ${values.email}. Confirm it and sign in, then submit your licence details.`
+        );
+        return;
+      }
       router.push(`/${locale}/auth/licence-application`);
-    } catch {
-      setError("Registration failed (mock).");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Registration failed. Try again.");
     }
   }
 
@@ -47,9 +55,18 @@ export default function LawyerRegisterPage() {
         <CardTitle>Lawyer registration</CardTitle>
         <CardDescription>
           Lawyer workspace access requires licence verification. After registration you will submit your licence details.
+          {isMockMode ? " Demo mode: no real account is created." : ""}
         </CardDescription>
       </CardHeader>
       <CardContent>
+        {notice && (
+          <div className="mb-4 space-y-2 rounded-md border bg-muted/40 p-3 text-sm">
+            <p>{notice}</p>
+            <a href={`/${locale}/auth/sign-in`} className="text-primary underline">
+              Go to sign in
+            </a>
+          </div>
+        )}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="fullName">Full name</Label>

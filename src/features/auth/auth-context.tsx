@@ -3,7 +3,7 @@
 import * as React from "react";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import { mapSupabaseUser } from "./supabase-user";
-import type { AuthSession, AuthUser, UserRole } from "./types";
+import type { AuthSession, AuthUser, RegisterResult, UserRole } from "./types";
 
 const STORAGE_KEY = "mock_auth_session";
 
@@ -12,8 +12,15 @@ interface AuthContextValue {
   isLoading: boolean;
   isMockMode: boolean;
   signIn: (email: string, password: string) => Promise<AuthUser>;
-  register: (email: string, password: string, role: UserRole) => Promise<AuthUser>;
+  register: (email: string, password: string, role: UserRole) => Promise<RegisterResult>;
+  requestPasswordReset: (email: string) => Promise<void>;
+  updatePassword: (password: string) => Promise<void>;
   signOut: () => void;
+}
+
+function currentLocaleSegment(): string {
+  const segment = window.location.pathname.split("/")[1];
+  return segment === "am" || segment === "om" || segment === "en" ? segment : "en";
 }
 
 const AuthContext = React.createContext<AuthContextValue | undefined>(undefined);
@@ -123,14 +130,47 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const u = mapSupabaseUser(data.user);
         // A session is missing when email confirmation is required.
         setUser(data.session ? u : null);
-        return u;
+        return { user: u, requiresEmailConfirmation: !data.session };
       }
 
       const u = makeMockUser(email, role === "lawyer" ? "lawyer_pending" : role);
       const session: AuthSession = { user: u, token: "mock-token" };
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
       setUser(u);
-      return u;
+      return { user: u, requiresEmailConfirmation: false };
+    },
+    [supabase]
+  );
+
+  const requestPasswordReset = React.useCallback(
+    async (email: string) => {
+      if (supabase) {
+        const redirectTo = `${window.location.origin}/${currentLocaleSegment()}/auth/reset-password`;
+        const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+        if (error) {
+          throw new Error(error.message);
+        }
+        return;
+      }
+
+      // MOCK: no email is sent.
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    },
+    [supabase]
+  );
+
+  const updatePassword = React.useCallback(
+    async (password: string) => {
+      if (supabase) {
+        const { error } = await supabase.auth.updateUser({ password });
+        if (error) {
+          throw new Error(error.message);
+        }
+        return;
+      }
+
+      // MOCK: no password is stored.
+      await new Promise((resolve) => setTimeout(resolve, 300));
     },
     [supabase]
   );
@@ -144,7 +184,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [supabase]);
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, isMockMode, signIn, register, signOut }}>
+    <AuthContext.Provider
+      value={{ user, isLoading, isMockMode, signIn, register, requestPasswordReset, updatePassword, signOut }}
+    >
       {children}
     </AuthContext.Provider>
   );

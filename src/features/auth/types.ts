@@ -18,3 +18,9 @@ export interface AuthSession {
   user: AuthUser;
   token: string; // mock token only
 }
+
+export interface RegisterResult {
+  user: AuthUser;
+  /** True when Supabase sends a confirmation email and no session exists yet. */
+  requiresEmailConfirmation: boolean;
+}

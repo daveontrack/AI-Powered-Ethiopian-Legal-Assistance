@@ -342,5 +342,14 @@ Verification after the addendum:
 - `npx eslint src` — 0 errors; one pre-existing warning (`react-hooks/incompatible-library`
   in `case-form.tsx`).
 
+Auth UI follow-up:
+
+- Registration pages show "check your email" and do not redirect when Supabase
+  requires email confirmation.
+- Forgot password calls `supabase.auth.resetPasswordForEmail` (redirect to the
+  localized reset page); reset password calls `supabase.auth.updateUser`.
+- Demo mode keeps the old behaviour and wording.
+
 Known limits: sign-in and sign-up were not exercised against a real Supabase user
-(no confirmed test user was created), and email-confirmation flows still need UI work.
+(email confirmation is enabled in the project; a synthetic unconfirmed test user exists),
+and the confirmation link landing page still depends on the Supabase Site URL setting.
