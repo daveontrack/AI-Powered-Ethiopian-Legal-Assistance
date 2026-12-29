@@ -1,20 +1,68 @@
 "use client";
 
+import { useState } from "react";
 import { Protected } from "@/features/auth/protected";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { mockResearch } from "@/mocks/data";
 
+const savedHistory = [
+  { id: "s1", query: "tenancy eviction notice", at: "2026-12-28" },
+];
+
 export default function ResearchPage() {
+  const [query, setQuery] = useState("");
+  const [jurisdiction, setJurisdiction] = useState("all");
+  const [area, setArea] = useState("all");
+  const [language, setLanguage] = useState("all");
+
   return (
     <Protected roles={["lawyer", "lawyer_pending", "admin", "super_admin"]}>
       <div className="space-y-6">
-        <h1 className="text-2xl font-bold">Legal Research (mock)</h1>
-        <div className="flex gap-2">
-          <Input placeholder="Search legal library..." />
+        <h1 className="text-2xl font-bold">Legal research (mock)</h1>
+        <div className="flex flex-wrap gap-2">
+          <Input
+            placeholder="Search legal library..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            className="max-w-xs"
+          />
+          <Select value={jurisdiction} onValueChange={setJurisdiction}>
+            <SelectTrigger className="w-40">
+              <SelectValue placeholder="Jurisdiction" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All</SelectItem>
+              <SelectItem value="federal">Federal</SelectItem>
+              <SelectItem value="oromia">Oromia</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={area} onValueChange={setArea}>
+            <SelectTrigger className="w-40">
+              <SelectValue placeholder="Legal area" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All areas</SelectItem>
+              <SelectItem value="civil">Civil</SelectItem>
+              <SelectItem value="tenancy">Tenancy</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={language} onValueChange={setLanguage}>
+            <SelectTrigger className="w-40">
+              <SelectValue placeholder="Language" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All languages</SelectItem>
+              <SelectItem value="am">Amharic</SelectItem>
+              <SelectItem value="om">Oromo</SelectItem>
+              <SelectItem value="en">English</SelectItem>
+            </SelectContent>
+          </Select>
           <Button>Search</Button>
         </div>
+
         {mockResearch.map((r) => (
           <Card key={r.id}>
             <CardHeader>
@@ -23,11 +71,29 @@ export default function ResearchPage() {
             <CardContent className="space-y-2 text-sm">
               <p>{r.result}</p>
               <p className="text-muted-foreground">
-                Sources: {r.sources.join(", ")}
+                Sources (synthetic): {r.sources.join(", ")}
               </p>
+              <div className="rounded-md border p-2">
+                <p className="font-medium">Citation panel (mock)</p>
+                <p className="text-muted-foreground">Article and passage display (mock).</p>
+              </div>
             </CardContent>
           </Card>
         ))}
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Saved research history</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm">
+            {savedHistory.map((s) => (
+              <div key={s.id} className="flex justify-between">
+                <span>{s.query}</span>
+                <span className="text-muted-foreground">{s.at}</span>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
       </div>
     </Protected>
   );
