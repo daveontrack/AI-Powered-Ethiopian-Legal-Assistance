@@ -42,3 +42,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI datasets, models, caches (large)
+/datasets/raw/
+/datasets/processed/
+/models/
+**/*.bin
+**/*.safetensors
+**/*.pt
+**/*.onnx
+/.cache/

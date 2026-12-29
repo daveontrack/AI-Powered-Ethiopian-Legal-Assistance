@@ -1,0 +1,12 @@
+{
+  "github": [
+    {"repo": "Abenezer-Baheru/Legal_AI_Assistant", "files": ["app/config.py", "app/qa_engine.py", "app/extract_and_store.py", "app/query_and_answer.py", "app/main.py", "requirements.txt"]},
+    {"repo": "nahomWM/Ethiopian-Legal-Answer-RAG", "files": ["libs/shared/*", "services/processor/*", "services/engine/*", "requirements.txt", "infra/docker-compose.yml"]},
+    {"repo": "LawCodex/et", "files": ["constitution/proclamation-no-1-1995-...md"]}
+  ],
+  "huggingface": [
+    {"dataset": "endomorphosis/ipfs_ethiopia_laws", "config": "articles", "rows": 2800},
+    {"dataset": "endomorphosis/ipfs_ethiopia_laws", "config": "laws", "status": "rate-limited/pending"},
+    {"dataset": "justicedao/ipfs_ethiopia_laws_ir", "status": "rate-limited/pending"}
+  ]
+}
