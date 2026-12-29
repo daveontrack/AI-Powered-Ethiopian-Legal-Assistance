@@ -1,0 +1,65 @@
+{
+  "app": {
+    "name": "Gargaarsa Seeraa Itoophiyaa",
+    "tagline": "Workplace seeraa AI-powered abukaatotaa fi ummataaf"
+  },
+  "nav": {
+    "dashboard": "Daashboordii",
+    "cases": "Dhimmaalee",
+    "caseDevelopment": "Misooma Dhimmaa",
+    "documents": "Galmee fi Ragaa",
+    "research": "Qorannoo Seeraa",
+    "appointments": "Qopheessituu",
+    "calendar": "Kaaleendarii",
+    "contacts": "Quunnammii",
+    "tasks": "Hojiiwwan",
+    "notifications": "Beeksisa",
+    "subscription": "Subscription",
+    "settings": "Qindaa'ina",
+    "admin": "Bulchiinsa",
+    "publicChat": "Seerri waa'ee dhimma koo maal jedha?"
+  },
+  "auth": {
+    "signIn": "Seeni",
+    "signUp": "Galmaa'i",
+    "signOut": "Ba'i",
+    "email": "Imeelii",
+    "password": "Jecha iccitii",
+    "forgotPassword": "Jecha iccitii irraanfatte?",
+    "ageConfirm": "Yoo xiqqaate waggaa 18 ta'uu koo mirkaneessa.",
+    "termsAccept": "Haala fayyadamaa fi beeksisa dhuunfaa nan fudhata.",
+    "mfa": "Mirkaneessa sadarkaa baay'ee"
+  },
+  "common": {
+    "save": "Olkaa'i",
+    "cancel": "Haqi",
+    "delete": "Haqi",
+    "edit": "Gulaali",
+    "create": "Uumi",
+    "search": "Barbaadi",
+    "loading": "Fe'aa jira...",
+    "error": "Rakkoon uumame. Maaloo irra deebi'i yaali.",
+    "retry": "Irra deebi'i yaali",
+    "language": "Afaan",
+    "aiGenerated": "Qabiyyee AI-n uumame",
+    "draftNotReviewed": "Qophii — hin madaalamne",
+    "source": "Madda",
+    "disclaimer": "Odeeffannoon kun odeeffannoo seeraa waliigalaa dha, gorsa seeraa miti. Guutuu ta'uu dhiisuu ykn dogoggora qabaachuu danda'a. Gorsa dhimma keetti fidhuf abukaatoo hayyamame mari'adhu."
+  },
+  "public": {
+    "chatDisclaimer": "Deebiin odeeffannoo seeraa waliigalaa dha, gorsa seeraa miti. Guutuu ta'uu dhiisuu ykn dogoggora qabaachuu danda'a. Gorsa dhimma keetti fidhuf abukaatoo hayyamame mari'adhu.",
+    "dailyLimit": "Daangaa ergaa guyyaa",
+    "messagesRemaining": "Ergaan har'a hafe",
+    "newConversation": "Haasaa haaraa",
+    "reportAnswer": "Deebii kana gabaasi"
+  },
+  "lawyer": {
+    "workspace": "Workplace abukaatoo",
+    "verifiedOnly": "Abukaatota mirkanaa'an qofaaf",
+    "caseDevelopment": "Misooma Dhimmaa"
+  },
+  "admin": {
+    "title": "Bulchiinsa",
+    "webOnly": "Bulchiinsi web qofa irratti argama."
+  }
+}

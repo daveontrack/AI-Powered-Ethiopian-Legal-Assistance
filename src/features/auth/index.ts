@@ -1,0 +1,1 @@
+// Auth feature module. Implementation added in Phase 2.

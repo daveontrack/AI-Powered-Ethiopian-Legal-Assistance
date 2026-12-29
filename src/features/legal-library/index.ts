@@ -1,0 +1,1 @@
+// Legal library feature module. Implementation added in later phases.

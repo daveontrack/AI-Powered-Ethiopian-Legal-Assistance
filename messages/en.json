@@ -1,0 +1,65 @@
+{
+  "app": {
+    "name": "Ethiopian Legal Assistance",
+    "tagline": "AI-powered legal workspace for lawyers and the public"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "cases": "Cases",
+    "caseDevelopment": "Case Development",
+    "documents": "Documents & Evidence",
+    "research": "Legal Research",
+    "appointments": "Appointments",
+    "calendar": "Calendar",
+    "contacts": "Contacts",
+    "tasks": "Tasks",
+    "notifications": "Notifications",
+    "subscription": "Subscription",
+    "settings": "Settings",
+    "admin": "Administration",
+    "publicChat": "What Law Says About My Case?"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Register",
+    "signOut": "Sign out",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "ageConfirm": "I confirm I am at least 18 years old.",
+    "termsAccept": "I accept the terms of use and privacy notice.",
+    "mfa": "Multi-factor authentication"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "loading": "Loading...",
+    "error": "Something went wrong. Please try again.",
+    "retry": "Retry",
+    "language": "Language",
+    "aiGenerated": "AI-generated content",
+    "draftNotReviewed": "Draft — not reviewed",
+    "source": "Source",
+    "disclaimer": "This information is general legal information, not legal advice. It may be incomplete or wrong. Consult a licensed lawyer for advice on your specific case."
+  },
+  "public": {
+    "chatDisclaimer": "Answers are general legal information, not legal advice. They may be incomplete or wrong. Consult a licensed lawyer for advice on your specific case.",
+    "dailyLimit": "Daily message limit",
+    "messagesRemaining": "Messages remaining today",
+    "newConversation": "New conversation",
+    "reportAnswer": "Report this answer"
+  },
+  "lawyer": {
+    "workspace": "Lawyer workspace",
+    "verifiedOnly": "Available only to verified lawyers",
+    "caseDevelopment": "Case Development"
+  },
+  "admin": {
+    "title": "Administration",
+    "webOnly": "Administration is available on the web only."
+  }
+}

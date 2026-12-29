@@ -1,0 +1,65 @@
+{
+  "app": {
+    "name": "የኢትዮጵያ ሕግ እገዛ",
+    "tagline": "ለጠበቆች እና ለህዝብ AI-የተጎላበተ የሕግ የሥራ ቦታ"
+  },
+  "nav": {
+    "dashboard": "ዳሽቦርድ",
+    "cases": "ጉዳዮች",
+    "caseDevelopment": "የጉዳይ ልማት",
+    "documents": "ሰነዶች እና ማስረጃ",
+    "research": "የሕግ ምርምር",
+    "appointments": "ቀጠሮዎች",
+    "calendar": "ቀን መቁጠሪያ",
+    "contacts": "ዕውቂያዎች",
+    "tasks": "ተግባራት",
+    "notifications": "ማሳወቂያዎች",
+    "subscription": "ደንበኝነት",
+    "settings": "ቅንብሮች",
+    "admin": "አስተዳደር",
+    "publicChat": "ሕጉ ስለ ጉዳዬ ምን ይላል?"
+  },
+  "auth": {
+    "signIn": "ግባ",
+    "signUp": "ተመዝገብ",
+    "signOut": "ውጣ",
+    "email": "ኢሜይል",
+    "password": "የይለፍ ቃል",
+    "forgotPassword": "የይለፍ ቃል ረሳህ?",
+    "ageConfirm": "ቢያንስ 18 ዓመት እንደሆንኩ አረጋግጣለሁ።",
+    "termsAccept": "የአጠቃቀም ውል እና የግላዊነት ማስታወቂያ ተቀብያለሁ።",
+    "mfa": "ባለብዙ ደረጃ ማረጋገጫ"
+  },
+  "common": {
+    "save": "አስቀምጥ",
+    "cancel": "ሰርዝ",
+    "delete": "ሰርዝ",
+    "edit": "አስተካክል",
+    "create": "ፍጠር",
+    "search": "ፈልግ",
+    "loading": "በመጫን ላይ...",
+    "error": "የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "retry": "እንደገና ሞክር",
+    "language": "ቋንቋ",
+    "aiGenerated": "በAI የመነጨ ይዘት",
+    "draftNotReviewed": "ረቂቅ — አልተገመገመም",
+    "source": "ምንጭ",
+    "disclaimer": "ይህ መረጃ አጠቃላይ የሕግ መረጃ ነው፣ የሕግ ምክር አይደለም። ሊሟሟ ወይም ስህተት ሊኖረው ይችላል። ለጉዳይዎ ምክር የፈቃድ ያለው ጠበቃ ያማክሩ።"
+  },
+  "public": {
+    "chatDisclaimer": "መልሶች አጠቃላይ የሕግ መረጃ ናቸው፣ የሕግ ምክር አይደሉም። ሊሟሟ ወይም ስህተት ሊኖራቸው ይችላል። ለጉዳይዎ ምክር የፈቃድ ያለው ጠበቃ ያማክሩ።",
+    "dailyLimit": "የቀን መልእክት ገደብ",
+    "messagesRemaining": "ዛሬ የቀሩ መልእክቶች",
+    "newConversation": "አዲስ ውይይት",
+    "reportAnswer": "ይህን መልስ ሪፖርት አድርግ"
+  },
+  "lawyer": {
+    "workspace": "የጠበቃ የሥራ ቦታ",
+    "verifiedOnly": "ለተረጋገጡ ጠበቆች ብቻ ይገኛል",
+    "caseDevelopment": "የጉዳይ ልማት"
+  },
+  "admin": {
+    "title": "አስተዳደር",
+    "webOnly": "አስተዳደር በድር ብቻ ይገኛል።"
+  }
+}

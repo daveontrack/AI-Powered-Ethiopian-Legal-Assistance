@@ -1,0 +1,41 @@
+import type { LegalCase } from "@/types/case";
+
+export const mockCases: LegalCase[] = [
+  {
+    id: "case-001",
+    title: "Synthetic tenancy dispute",
+    clientName: "Client A (synthetic)",
+    legalArea: "Civil / Tenancy",
+    jurisdiction: "federal",
+    stage: "Pleading",
+    status: "in_progress",
+    side: "plaintiff",
+    createdAt: "2026-11-01T09:00:00Z",
+    updatedAt: "2026-12-10T12:00:00Z",
+    nextHearing: "2027-01-15",
+  },
+  {
+    id: "case-002",
+    title: "Synthetic employment matter",
+    clientName: "Client B (synthetic)",
+    legalArea: "Labour",
+    jurisdiction: "oromia",
+    stage: "Evidence",
+    status: "open",
+    side: "defendant",
+    createdAt: "2026-11-20T09:00:00Z",
+    updatedAt: "2026-12-05T12:00:00Z",
+  },
+  {
+    id: "case-003",
+    title: "Synthetic succession file",
+    clientName: "Client C (synthetic)",
+    legalArea: "Family / Succession",
+    jurisdiction: "federal",
+    stage: "Closed",
+    status: "closed",
+    side: "applicant",
+    createdAt: "2026-09-01T09:00:00Z",
+    updatedAt: "2026-10-30T12:00:00Z",
+  },
+];
