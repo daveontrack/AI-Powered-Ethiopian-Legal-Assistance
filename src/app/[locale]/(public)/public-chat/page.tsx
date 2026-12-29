@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { sendPublicMessage, type ChatMessage } from "@/services/chat.service";
+import { mockConversations } from "@/mocks/data";
 
 export default function PublicChatPage() {
   const t = useTranslations("public");
@@ -29,7 +30,16 @@ export default function PublicChatPage() {
   }
 
   return (
-    <div>
+    <div className="grid gap-6 md:grid-cols-[240px_1fr]">
+      <aside className="space-y-2">
+        <h2 className="text-sm font-semibold">Conversations (mock)</h2>
+        {mockConversations.map((c) => (
+          <div key={c.id} className="rounded-md border p-2 text-sm">
+            {c.title}
+          </div>
+        ))}
+      </aside>
+      <div>
       <Card className="mb-4 border-amber-300 bg-amber-50">
         <CardContent className="py-4 text-sm text-amber-900">{t("chatDisclaimer")}</CardContent>
       </Card>
@@ -68,6 +78,7 @@ export default function PublicChatPage() {
         <Button onClick={handleSend} disabled={sending || !input.trim()}>
           {sending ? tCommon("loading") : "Send"}
         </Button>
+      </div>
       </div>
     </div>
   );
