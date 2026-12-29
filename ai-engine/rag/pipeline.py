@@ -1,10 +1,9 @@
 """RAG pipeline: retrieve then generate with citations."""
-from ai_engine.retrieval.hybrid import hybrid_search
-from ai_engine.generation.answer import generate_answer
+from retrieval.search_index import search
+from generation.answer import generate_answer
 
-def answer_question(question, bm25_index=None, vector_store=None):
-    retrieved = hybrid_search(question, bm25_index, vector_store)
-    context = [r["doc"] for r in retrieved]
-    result = generate_answer(question, context)
-    result["retrieved"] = retrieved
+def answer_question(question, top_k=5):
+    docs = search(question, top_k=top_k)
+    result = generate_answer(question, docs)
+    result["retrieved"] = docs
     return result

@@ -52,3 +52,5 @@ next-env.d.ts
 **/*.pt
 **/*.onnx
 /.cache/
+__pycache__/
+*.pyc

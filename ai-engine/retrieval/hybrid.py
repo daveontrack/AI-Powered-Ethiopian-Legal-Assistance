@@ -1,5 +1,5 @@
 """Hybrid legal search combining BM25 and vector retrieval."""
-from ai_engine.retrieval.bm25 import BM25Index
+from retrieval.bm25 import BM25Index
 
 def hybrid_search(query, bm25_index=None, vector_store=None, top_k=5):
     results = []
