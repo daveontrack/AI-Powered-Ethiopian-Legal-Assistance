@@ -1,45 +1,41 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { Protected } from "@/features/auth/protected";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
-export default function AdminPage() {
-  const t = useTranslations("admin");
+const stats = [
+  { label: "Total registered users", value: 120 },
+  { label: "Public users", value: 95 },
+  { label: "Lawyer accounts", value: 15 },
+  { label: "Pending licence applications", value: 4 },
+  { label: "Approved lawyers", value: 11 },
+  { label: "Suspended accounts", value: 2 },
+  { label: "Subscription: active", value: 8 },
+  { label: "Payment status: ok", value: 8 },
+  { label: "Reported chatbot answers", value: 3 },
+  { label: "Legal library review queue", value: 2 },
+  { label: "System errors (24h)", value: 1 },
+];
 
+export default function AdminDashboardPage() {
   return (
     <Protected roles={["admin", "super_admin"]}>
-      <div>
-        <h1 className="mb-2 text-2xl font-bold">{t("title")}</h1>
-        <p className="mb-6 text-sm text-muted-foreground">{t("webOnly")}</p>
-        <div className="grid gap-4 md:grid-cols-3">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Users & Verification</CardTitle>
-              <CardDescription>Mock</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">Pending lawyer verifications (mock).</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Legal Library</CardTitle>
-              <CardDescription>Mock</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">Library management (mock).</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Platform Settings</CardTitle>
-              <CardDescription>Mock</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">AI & platform config (mock).</p>
-            </CardContent>
-          </Card>
+      <div className="space-y-6">
+        <h1 className="text-2xl font-bold">Administration dashboard (mock)</h1>
+        <p className="text-sm text-muted-foreground">
+          Aggregate information only. No private case contents or private chats.
+        </p>
+        <div className="grid gap-4 md:grid-cols-4">
+          {stats.map((s) => (
+            <Card key={s.label}>
+              <CardHeader>
+                <CardTitle className="text-sm">{s.label}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-2xl font-bold">{s.value}</p>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </div>
     </Protected>
