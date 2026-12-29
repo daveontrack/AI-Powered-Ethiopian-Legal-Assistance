@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { Protected } from "@/features/auth/protected";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,6 +12,9 @@ export default function CaseDevelopmentPage() {
     <Protected roles={["lawyer", "admin", "super_admin"]}>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">AI-assisted case development (mock)</h1>
+        <div className="flex justify-center">
+          <Image src="/img3.jpg" alt="Law and AI" width={320} height={200} className="rounded-lg object-cover" />
+        </div>
         <p className="text-sm text-amber-700">
           AI-generated suggestions are assistance only and subject to lawyer review.
         </p>

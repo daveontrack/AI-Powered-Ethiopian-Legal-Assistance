@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { useAuth } from "@/features/auth/auth-context";
 import { LanguageSwitcher } from "./language-switcher";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 export function Header() {
   const t = useTranslations("nav");
@@ -19,6 +20,7 @@ export function Header() {
       </a>
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-semibold">
+          <Image src="/img1.png" alt="" width={32} height={32} className="rounded-full" />
           <span className="text-lg">{tApp("name")}</span>
         </Link>
         <nav className="hidden items-center gap-2 md:flex">

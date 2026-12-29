@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useState } from "react";
 import { Protected } from "@/features/auth/protected";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -22,6 +24,9 @@ export default function ResearchPage() {
     <Protected roles={["lawyer", "admin", "super_admin"]}>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">Legal research (mock)</h1>
+        <div className="flex justify-center">
+          <Image src="/img3.jpg" alt="Legal research" width={320} height={200} className="rounded-lg object-cover" />
+        </div>
         <div className="flex flex-wrap gap-2">
           <Input
             placeholder="Search legal library..."

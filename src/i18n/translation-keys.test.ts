@@ -3,12 +3,13 @@ import en from "../../messages/en.json";
 import am from "../../messages/am.json";
 import om from "../../messages/om.json";
 
-function collectKeys(obj: any, prefix = ""): string[] {
+function collectKeys(obj: Record<string, unknown>, prefix = ""): string[] {
   const keys: string[] = [];
   for (const k of Object.keys(obj)) {
     const path = prefix ? `${prefix}.${k}` : k;
-    if (obj[k] && typeof obj[k] === "object" && !Array.isArray(obj[k])) {
-      keys.push(...collectKeys(obj[k], path));
+    const val = obj[k];
+    if (val && typeof val === "object" && !Array.isArray(val)) {
+      keys.push(...collectKeys(val as Record<string, unknown>, path));
     } else {
       keys.push(path);
     }

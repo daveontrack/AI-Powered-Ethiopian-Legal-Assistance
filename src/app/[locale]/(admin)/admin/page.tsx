@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { Protected } from "@/features/auth/protected";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
@@ -22,6 +24,9 @@ export default function AdminDashboardPage() {
     <Protected roles={["admin", "super_admin"]}>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">Administration dashboard (mock)</h1>
+        <div className="flex justify-center">
+          <Image src="/chatgpt-image.jpg" alt="Administration" width={200} height={200} className="rounded-lg object-contain" />
+        </div>
         <p className="text-sm text-muted-foreground">
           Aggregate information only. No private case contents or private chats.
         </p>

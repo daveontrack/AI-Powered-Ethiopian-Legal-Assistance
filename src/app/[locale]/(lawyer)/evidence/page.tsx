@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useState } from "react";
 import { Protected } from "@/features/auth/protected";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -23,6 +25,9 @@ export default function EvidencePage() {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Evidence & Witness management (mock)</h1>
+        <div className="flex justify-center">
+          <Image src="/img3.jpg" alt="Evidence analysis" width={320} height={200} className="rounded-lg object-cover" />
+        </div>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
               <Button>Add evidence</Button>

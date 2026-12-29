@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Protected } from "@/features/auth/protected";
@@ -89,6 +91,9 @@ export default function PublicChatPage() {
   return (
     <Protected roles={["public", "lawyer", "lawyer_pending", "admin", "super_admin"]}>
       <div className="space-y-4">
+        <div className="flex justify-center">
+          <Image src="/img4.jpg" alt="Public legal assistance" width={320} height={180} className="rounded-lg object-cover" />
+        </div>
         <LegalDisclaimer />
 
         <div className="grid gap-6 md:grid-cols-[240px_1fr]">
