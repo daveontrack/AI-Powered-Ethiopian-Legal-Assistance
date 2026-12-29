@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>EthiopianLegal.API</RootNamespace>
+    <AssemblyName>EthiopianLegal.API</AssemblyName>
+    <UserSecretsId>ethiopian-legal-api</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EthiopianLegal.Application\EthiopianLegal.Application.csproj" />
+    <ProjectReference Include="..\EthiopianLegal.Infrastructure\EthiopianLegal.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="EthiopianLegal.UnitTests" />
+    <InternalsVisibleTo Include="EthiopianLegal.IntegrationTests" />
+  </ItemGroup>
+
+</Project>

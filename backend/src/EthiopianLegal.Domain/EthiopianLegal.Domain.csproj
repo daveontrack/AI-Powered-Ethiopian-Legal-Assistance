@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>EthiopianLegal.Domain</RootNamespace>
+    <AssemblyName>EthiopianLegal.Domain</AssemblyName>
+  </PropertyGroup>
+
+</Project>

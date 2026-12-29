@@ -1,0 +1,17 @@
+using Microsoft.Extensions.DependencyInjection;
+
+namespace EthiopianLegal.Application;
+
+/// <summary>
+/// Registers Application layer services. Business use cases are added here in later phases.
+/// </summary>
+public static class DependencyInjection
+{
+    /// <summary>Adds Application layer services to the container.</summary>
+    public static IServiceCollection AddApplication(this IServiceCollection services)
+    {
+        ArgumentNullException.ThrowIfNull(services);
+
+        return services;
+    }
+}

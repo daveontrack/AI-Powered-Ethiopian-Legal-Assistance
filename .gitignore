@@ -43,6 +43,15 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# .NET backend build output
+/backend/**/bin/
+/backend/**/obj/
+/backend/**/logs/
+/backend/.vs/
+/backend/.env
+*.user
+*.suo
+
 # AI datasets, models, caches (large)
 /datasets/raw/
 /datasets/processed/
