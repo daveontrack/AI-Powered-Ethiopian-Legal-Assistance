@@ -1,4 +1,7 @@
+"use client";
+
 import { useTranslations } from "next-intl";
+import { Protected } from "@/features/auth/protected";
 import { Header } from "@/components/layout/header";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 
@@ -6,6 +9,7 @@ export default function AdminPage() {
   const t = useTranslations("admin");
 
   return (
+    <Protected roles={["admin", "super_admin"]}>
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="container mx-auto flex-1 px-4 py-8">
@@ -42,5 +46,6 @@ export default function AdminPage() {
         </div>
       </main>
     </div>
+    </Protected>
   );
 }

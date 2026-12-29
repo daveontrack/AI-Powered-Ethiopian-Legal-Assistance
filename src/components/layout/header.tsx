@@ -1,11 +1,16 @@
-import { Link } from "@/i18n/navigation";
+"use client";
+
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { useAuth } from "@/features/auth/auth-context";
 import { LanguageSwitcher } from "./language-switcher";
 import { Button } from "@/components/ui/button";
 
 export function Header() {
   const t = useTranslations("nav");
   const tApp = useTranslations("app");
+  const tAuth = useTranslations("auth");
+  const { user, signOut } = useAuth();
 
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur">
@@ -23,6 +28,15 @@ export function Header() {
           <Button asChild variant="ghost" size="sm">
             <Link href="/public-chat">{t("publicChat")}</Link>
           </Button>
+          {user ? (
+            <Button variant="ghost" size="sm" onClick={signOut}>
+              {tAuth("signOut")}
+            </Button>
+          ) : (
+            <Button asChild variant="default" size="sm">
+              <Link href="/auth/sign-in">{tAuth("signIn")}</Link>
+            </Button>
+          )}
         </nav>
         <LanguageSwitcher />
       </div>

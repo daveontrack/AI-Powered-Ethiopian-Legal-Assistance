@@ -1,5 +1,6 @@
 "use client";
 
+import { Protected } from "@/features/auth/protected";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { Header } from "@/components/layout/header";
@@ -16,6 +17,7 @@ export default function CasesPage() {
   });
 
   return (
+    <Protected roles={["lawyer", "lawyer_pending", "admin", "super_admin"]}>
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="container mx-auto flex-1 px-4 py-8">
@@ -50,5 +52,6 @@ export default function CasesPage() {
         </div>
       </main>
     </div>
+    </Protected>
   );
 }
