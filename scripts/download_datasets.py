@@ -1,12 +1,27 @@
 import json, os, time, urllib.request, urllib.parse
 
+def _load_env():
+    p=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
+    if os.path.exists(p):
+        for line in open(p,encoding="utf-8"):
+            line=line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k,v=line.split("=",1)
+                os.environ.setdefault(k.strip(), v.strip())
+_load_env()
+
 BASE = "https://datasets-server.huggingface.co/rows"
 OUT = "datasets/raw"
 
+import os
+HF_TOKEN = os.getenv("HUGGINGFACE_TOKEN", "")
 def fetch_json(url, retries=2):
+    req = urllib.request.Request(url)
+    if HF_TOKEN:
+        req.add_header("Authorization", f"Bearer {HF_TOKEN}")
     for i in range(retries):
         try:
-            with urllib.request.urlopen(url) as r:
+            with urllib.request.urlopen(req) as r:
                 return json.load(r)
         except Exception as e:
             print("retry", i+1, e)
@@ -54,8 +69,9 @@ def download_config(dataset, config, split, outdir):
     return len(rows_all)
 
 def main():
-    for dataset, folder in [("endomorphosis/ipfs_ethiopia_laws", "ipfs_ethiopia_laws"),
-                            ("justicedao/ipfs_ethiopia_laws_ir", "ipfs_ethiopia_laws_ir")]:
+    d1 = os.getenv("LEGAL_LAWS_DATASET", "endomorphosis/ipfs_ethiopia_laws")
+    d2 = os.getenv("LEGAL_IR_DATASET", "justicedao/ipfs_ethiopia_laws_ir")
+    for dataset, folder in [(d1, "ipfs_ethiopia_laws"), (d2, "ipfs_ethiopia_laws_ir")]:
         splits_url = f"https://datasets-server.huggingface.co/splits?dataset={urllib.parse.quote(dataset, safe='')}"
         try:
             info = fetch_json(splits_url)
