@@ -53,7 +53,9 @@
     "dailyLimit": "Daangaa ergaa guyyaa",
     "messagesRemaining": "Ergaan har'a hafe",
     "newConversation": "Haasaa haaraa",
-    "reportAnswer": "Deebii kana gabaasi"
+    "reportAnswer": "Deebii kana gabaasi",
+    "title": "What Law Says About My Case?",
+    "placeholder": "Type your question..."
   },
   "lawyer": {
     "workspace": "Workplace abukaatoo",

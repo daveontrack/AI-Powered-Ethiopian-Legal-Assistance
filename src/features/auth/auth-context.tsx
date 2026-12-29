@@ -35,25 +35,24 @@ const DEMO_ACCOUNTS: Record<string, UserRole> = {
 };
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = React.useState<AuthUser | null>(() => {
-    if (typeof window === "undefined") return null;
+  const [user, setUser] = React.useState<AuthUser | null>(null);
+  const [isLoading, setIsLoading] = React.useState(true);
+
+  React.useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const session: AuthSession = JSON.parse(raw);
-        return session.user;
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setUser(session.user);
       }
     } catch {
       // ignore
     }
-    return null;
-  });
-  const [isLoading, setIsLoading] = React.useState(true);
-
-  React.useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsLoading(false);
   }, []);
+
+
 
   const signIn = React.useCallback(async (email: string, _password: string) => {
     void _password;

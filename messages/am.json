@@ -53,7 +53,9 @@
     "dailyLimit": "የቀን መልእክት ገደብ",
     "messagesRemaining": "ዛሬ የቀሩ መልእክቶች",
     "newConversation": "አዲስ ውይይት",
-    "reportAnswer": "ይህን መልስ ሪፖርት አድርግ"
+    "reportAnswer": "ይህን መልስ ሪፖርት አድርግ",
+    "title": "What Law Says About My Case?",
+    "placeholder": "Type your question..."
   },
   "lawyer": {
     "workspace": "የጠበቃ የሥራ ቦታ",

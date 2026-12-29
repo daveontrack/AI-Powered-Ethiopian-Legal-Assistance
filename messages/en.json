@@ -53,7 +53,9 @@
     "dailyLimit": "Daily message limit",
     "messagesRemaining": "Messages remaining today",
     "newConversation": "New conversation",
-    "reportAnswer": "Report this answer"
+    "reportAnswer": "Report this answer",
+    "title": "What Law Says About My Case?",
+    "placeholder": "Type your question..."
   },
   "lawyer": {
     "workspace": "Lawyer workspace",

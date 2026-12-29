@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useAuth } from "@/features/auth/auth-context";
 import { LanguageSwitcher } from "./language-switcher";
+import { apiConfig } from "@/lib/api/client";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
@@ -43,6 +44,9 @@ export function Header() {
             </Button>
           )}
         </nav>
+        {apiConfig.useMocks && (
+          <span className="rounded bg-amber-100 px-2 py-1 text-xs text-amber-800">Mock mode</span>
+        )}
         <LanguageSwitcher />
       </div>
     </header>

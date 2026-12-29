@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/features/auth/auth-context";
-import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -21,7 +20,6 @@ type Values = z.infer<typeof schema>;
 
 export default function SignInPage() {
   const { signIn } = useAuth();
-  const router = useRouter();
   const locale = useLocale();
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
@@ -43,7 +41,8 @@ export default function SignInPage() {
             : u.role === "lawyer_pending"
               ? `/${locale}/auth/pending-verification`
               : `/${locale}`;
-      router.push(dest);
+      // eslint-disable-next-line react-hooks/immutability
+      window.location.href = dest;
     } catch {
       setError("Sign-in failed (mock).");
     }
