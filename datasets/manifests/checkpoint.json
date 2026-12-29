@@ -1,0 +1,15 @@
+{
+  "endomorphosis/ipfs_ethiopia_laws/laws/train": {
+    "total": null,
+    "status": "partial"
+  },
+  "endomorphosis/ipfs_ethiopia_laws/articles/train": {
+    "offset": 38450,
+    "total": 41889,
+    "status": "partial"
+  },
+  "justicedao/ipfs_ethiopia_laws_ir/bm25_documents/train": {
+    "offset": 10100,
+    "total": 99540
+  }
+}

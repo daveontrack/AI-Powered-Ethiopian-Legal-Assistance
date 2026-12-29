@@ -1,12 +1,75 @@
 {
+  "datasets": {
+    "ipfs_ethiopia_laws/articles": {
+      "rows": 27685,
+      "raw_rows": 38450,
+      "status": "partial"
+    },
+    "ipfs_ethiopia_laws/laws": {
+      "rows": 6479,
+      "raw_rows": 6479,
+      "status": "completed"
+    },
+    "ipfs_ethiopia_laws_ir/bm25_documents": {
+      "rows": 6950,
+      "raw_rows": 10000,
+      "status": "partial"
+    },
+    "ipfs_ethiopia_laws_ir/bm25_keyword_index": {
+      "rows": 170,
+      "raw_rows": 170,
+      "status": "completed"
+    },
+    "ipfs_ethiopia_laws_ir/bm25_postings": {
+      "rows": 3050,
+      "raw_rows": 3050,
+      "status": "completed"
+    },
+    "ipfs_ethiopia_laws_ir/corpus": {
+      "rows": 2500,
+      "raw_rows": 2500,
+      "status": "completed"
+    },
+    "ipfs_ethiopia_laws_ir/graph_edges": {
+      "rows": 601104,
+      "raw_rows": 625888,
+      "status": "partial"
+    },
+    "ipfs_ethiopia_laws_ir/graph_incoming_adjacency": {
+      "rows": 25326,
+      "raw_rows": 27103,
+      "status": "partial"
+    },
+    "ipfs_ethiopia_laws_ir/graph_nodes": {
+      "rows": 119090,
+      "raw_rows": 120287,
+      "status": "partial"
+    },
+    "ipfs_ethiopia_laws_ir/graph_outgoing_adjacency": {
+      "rows": 100103,
+      "raw_rows": 103648,
+      "status": "partial"
+    },
+    "ipfs_ethiopia_laws_ir/vector_meta_index": {
+      "rows": 26,
+      "raw_rows": 26,
+      "status": "completed"
+    },
+    "ipfs_ethiopia_laws_ir/vectors": {
+      "rows": 105903,
+      "raw_rows": 105903,
+      "status": "completed"
+    }
+  },
   "github": [
-    {"repo": "Abenezer-Baheru/Legal_AI_Assistant", "files": ["app/config.py", "app/qa_engine.py", "app/extract_and_store.py", "app/query_and_answer.py", "app/main.py", "requirements.txt"]},
-    {"repo": "nahomWM/Ethiopian-Legal-Answer-RAG", "files": ["libs/shared/*", "services/processor/*", "services/engine/*", "requirements.txt", "infra/docker-compose.yml"]},
-    {"repo": "LawCodex/et", "files": ["constitution/proclamation-no-1-1995-...md"]}
-  ],
-  "huggingface": [
-    {"dataset": "endomorphosis/ipfs_ethiopia_laws", "config": "articles", "rows": 34450, "status": "downloaded"},
-    {"dataset": "endomorphosis/ipfs_ethiopia_laws", "config": "laws", "status": "rate-limited"},
-    {"dataset": "justicedao/ipfs_ethiopia_laws_ir", "status": "rate-limited"}
+    {
+      "repo": "Abenezer-Baheru/Legal_AI_Assistant"
+    },
+    {
+      "repo": "nahomWM/Ethiopian-Legal-Answer-RAG"
+    },
+    {
+      "repo": "LawCodex/et"
+    }
   ]
 }
