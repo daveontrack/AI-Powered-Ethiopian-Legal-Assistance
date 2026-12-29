@@ -17,7 +17,9 @@
     "subscription": "Subscription",
     "settings": "Settings",
     "admin": "Administration",
-    "publicChat": "What Law Says About My Case?"
+    "publicChat": "What Law Says About My Case?",
+    "drafting": "Drafting",
+    "evidence": "Evidence"
   },
   "auth": {
     "signIn": "Sign in",

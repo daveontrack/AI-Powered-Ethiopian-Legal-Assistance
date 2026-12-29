@@ -12,7 +12,7 @@ export default function AdminAuditPage() {
         <h1 className="text-2xl font-bold">Audit (mock)</h1>
         <Card>
           <CardContent>
-            <Table>
+            <div className="overflow-x-auto"><Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Actor</TableHead>
@@ -31,7 +31,7 @@ export default function AdminAuditPage() {
                   </TableRow>
                 ))}
               </TableBody>
-            </Table>
+            </Table></div>
           </CardContent>
         </Card>
       </div>

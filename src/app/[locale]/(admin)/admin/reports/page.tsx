@@ -54,7 +54,7 @@ export default function AdminReportsPage() {
             <CardTitle>Audit events</CardTitle>
           </CardHeader>
           <CardContent>
-            <Table>
+            <div className="overflow-x-auto"><Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Actor</TableHead>
@@ -73,7 +73,7 @@ export default function AdminReportsPage() {
                   </TableRow>
                 ))}
               </TableBody>
-            </Table>
+            </Table></div>
           </CardContent>
         </Card>
 

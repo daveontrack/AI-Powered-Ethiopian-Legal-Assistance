@@ -97,7 +97,7 @@ export default function CasesPage() {
 
         <Card>
           <CardContent>
-            <Table>
+            <div className="overflow-x-auto"><Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Title</TableHead>
@@ -129,7 +129,7 @@ export default function CasesPage() {
                   </TableRow>
                 ))}
               </TableBody>
-            </Table>
+            </Table></div>
           </CardContent>
         </Card>
 

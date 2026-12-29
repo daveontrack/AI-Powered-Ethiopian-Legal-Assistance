@@ -63,7 +63,7 @@ export default function DocumentsPage() {
               <CardTitle>Case documents</CardTitle>
             </CardHeader>
             <CardContent>
-              <Table>
+              <div className="overflow-x-auto"><Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Name</TableHead>
@@ -90,7 +90,7 @@ export default function DocumentsPage() {
                     </TableRow>
                   ))}
                 </TableBody>
-              </Table>
+              </Table></div>
             </CardContent>
           </Card>
         )}

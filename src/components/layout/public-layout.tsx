@@ -21,7 +21,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             </Button>
           </div>
         </nav>
-        <main className="container mx-auto flex-1 px-4 py-6">
+        <main id="main-content" className="container mx-auto flex-1 px-4 py-6">
           <Breadcrumb className="mb-4">
             <BreadcrumbList>
               <BreadcrumbItem>

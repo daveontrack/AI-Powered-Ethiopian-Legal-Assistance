@@ -50,7 +50,7 @@ export function LawyerLayout({ children }: { children: React.ReactNode }) {
             Subscription: Free tier (mock)
           </div>
         </aside>
-        <main className="flex-1 px-4 py-6">
+        <main id="main-content" className="flex-1 px-4 py-6">
           <div className="mb-4 flex items-center justify-between">
             <Breadcrumb>
               <BreadcrumbList>

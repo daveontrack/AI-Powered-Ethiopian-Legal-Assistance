@@ -17,7 +17,9 @@
     "subscription": "ደንበኝነት",
     "settings": "ቅንብሮች",
     "admin": "አስተዳደር",
-    "publicChat": "ሕጉ ስለ ጉዳዬ ምን ይላል?"
+    "publicChat": "ሕጉ ስለ ጉዳዬ ምን ይላል?",
+    "drafting": "Drafting",
+    "evidence": "Evidence"
   },
   "auth": {
     "signIn": "ግባ",

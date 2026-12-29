@@ -13,7 +13,7 @@ export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="container mx-auto flex-1 px-4 py-12">
+      <main id="main-content" className="container mx-auto flex-1 px-4 py-12">
         <section className="mb-10 flex flex-col items-center gap-6 text-center">
           <Image src="/img2.webp" alt="Legal AI" width={120} height={120} className="rounded-full" />
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("name")}</h1>

@@ -36,7 +36,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
         </aside>
-        <main className="flex-1 px-4 py-6">
+        <main id="main-content" className="flex-1 px-4 py-6">
           <Breadcrumb className="mb-4">
             <BreadcrumbList>
               <BreadcrumbItem>

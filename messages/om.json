@@ -17,7 +17,9 @@
     "subscription": "Subscription",
     "settings": "Qindaa'ina",
     "admin": "Bulchiinsa",
-    "publicChat": "Seerri waa'ee dhimma koo maal jedha?"
+    "publicChat": "Seerri waa'ee dhimma koo maal jedha?",
+    "drafting": "Drafting",
+    "evidence": "Evidence"
   },
   "auth": {
     "signIn": "Seeni",
