@@ -5,8 +5,8 @@
     {"repo": "LawCodex/et", "files": ["constitution/proclamation-no-1-1995-...md"]}
   ],
   "huggingface": [
-    {"dataset": "endomorphosis/ipfs_ethiopia_laws", "config": "articles", "rows": 2800},
-    {"dataset": "endomorphosis/ipfs_ethiopia_laws", "config": "laws", "status": "rate-limited/pending"},
-    {"dataset": "justicedao/ipfs_ethiopia_laws_ir", "status": "rate-limited/pending"}
+    {"dataset": "endomorphosis/ipfs_ethiopia_laws", "config": "articles", "rows": 2800, "status": "downloaded"},
+    {"dataset": "endomorphosis/ipfs_ethiopia_laws", "config": "laws", "status": "rate-limited"},
+    {"dataset": "justicedao/ipfs_ethiopia_laws_ir", "status": "rate-limited"}
   ]
 }
