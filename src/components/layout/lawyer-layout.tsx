@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Header } from "./header";
 import { Button } from "@/components/ui/button";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage } from "@/components/ui/breadcrumb";
 
 const navItems = [
   { href: "/lawyer", label: "dashboard" },
@@ -33,7 +34,16 @@ export function LawyerLayout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
         </aside>
-        <main className="flex-1 px-4 py-6">{children}</main>
+        <main className="flex-1 px-4 py-6">
+          <Breadcrumb className="mb-4">
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbPage>{pathname}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          {children}
+        </main>
       </div>
     </div>
   );
