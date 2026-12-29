@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 export default function SubscriptionPage() {
   return (
-    <Protected roles={["lawyer", "lawyer_pending", "admin", "super_admin"]}>
+    <Protected roles={["lawyer", "admin", "super_admin"]}>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">Subscription (mock)</h1>
         <Card>

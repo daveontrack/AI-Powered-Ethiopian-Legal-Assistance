@@ -21,7 +21,7 @@ const versions = [
 export default function DraftingPage() {
   const [template, setTemplate] = useState("tpl1");
   return (
-    <Protected roles={["lawyer", "lawyer_pending", "admin", "super_admin"]}>
+    <Protected roles={["lawyer", "admin", "super_admin"]}>
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Legal document drafting (mock)</h1>

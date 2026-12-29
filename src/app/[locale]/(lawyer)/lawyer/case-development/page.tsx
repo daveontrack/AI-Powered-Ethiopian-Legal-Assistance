@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 export default function CaseDevelopmentPage() {
   return (
-    <Protected roles={["lawyer", "lawyer_pending", "admin", "super_admin"]}>
+    <Protected roles={["lawyer", "admin", "super_admin"]}>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">AI-assisted case development (mock)</h1>
         <p className="text-sm text-amber-700">

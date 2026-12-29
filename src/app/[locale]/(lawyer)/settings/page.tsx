@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 
 export default function SettingsPage() {
   return (
-    <Protected roles={["lawyer", "lawyer_pending", "admin", "super_admin"]}>
+    <Protected roles={["lawyer", "admin", "super_admin"]}>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">Settings (mock)</h1>
         <Card>

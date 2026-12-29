@@ -1,12 +1,14 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { Header } from "./header";
 import { Button } from "@/components/ui/button";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage } from "@/components/ui/breadcrumb";
 
 export function PublicLayout({ children }: { children: React.ReactNode }) {
   const t = useTranslations("nav");
+  const pathname = usePathname();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -19,7 +21,16 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             </Button>
           </div>
         </nav>
-        <main className="container mx-auto flex-1 px-4 py-6">{children}</main>
+        <main className="container mx-auto flex-1 px-4 py-6">
+          <Breadcrumb className="mb-4">
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbPage>{pathname}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          {children}
+        </main>
       </div>
     </div>
   );

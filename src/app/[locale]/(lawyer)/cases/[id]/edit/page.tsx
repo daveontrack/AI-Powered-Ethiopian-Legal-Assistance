@@ -40,7 +40,7 @@ export default function EditCasePage() {
   }
 
   return (
-    <Protected roles={["lawyer", "lawyer_pending", "admin", "super_admin"]}>
+    <Protected roles={["lawyer", "admin", "super_admin"]}>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">Edit case (mock)</h1>
         <Card>

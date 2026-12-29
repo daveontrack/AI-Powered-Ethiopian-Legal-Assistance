@@ -38,9 +38,11 @@ export default function SignInPage() {
       const dest =
         u.role === "admin" || u.role === "super_admin"
           ? `/${locale}/admin`
-          : u.role === "lawyer" || u.role === "lawyer_pending"
+          : u.role === "lawyer"
             ? `/${locale}/lawyer`
-            : `/${locale}`;
+            : u.role === "lawyer_pending"
+              ? `/${locale}/auth/pending-verification`
+              : `/${locale}`;
       router.push(dest);
     } catch {
       setError("Sign-in failed (mock).");

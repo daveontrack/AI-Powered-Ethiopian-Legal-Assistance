@@ -3,6 +3,7 @@
 import { Link, usePathname } from "@/i18n/navigation";
 import { Header } from "./header";
 import { Button } from "@/components/ui/button";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage } from "@/components/ui/breadcrumb";
 
 const adminNav = [
   { href: "/admin", label: "Overview" },
@@ -35,7 +36,23 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
         </aside>
-        <main className="flex-1 px-4 py-6">{children}</main>
+        <main className="flex-1 px-4 py-6">
+          <Breadcrumb className="mb-4">
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbPage>{pathname}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <nav className="mb-4 flex gap-2 overflow-x-auto md:hidden">
+            {adminNav.map((item) => (
+              <Button key={item.href} asChild variant="ghost" size="sm">
+                <Link href={item.href}>{item.label}</Link>
+              </Button>
+            ))}
+          </nav>
+          {children}
+        </main>
       </div>
     </div>
   );

@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 export default function ClosedCasesPage() {
   const closed = mockCases.filter((c) => c.status === "closed");
   return (
-    <Protected roles={["lawyer", "lawyer_pending", "admin", "super_admin"]}>
+    <Protected roles={["lawyer", "admin", "super_admin"]}>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">Closed cases (mock)</h1>
         {closed.length === 0 ? (
