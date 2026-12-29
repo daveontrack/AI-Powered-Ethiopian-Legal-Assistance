@@ -1,5 +1,6 @@
 using EthiopianLegal.Application.Identity;
 using EthiopianLegal.Application.Lawyers;
+using EthiopianLegal.Application.Library;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace EthiopianLegal.Application;
@@ -16,6 +17,7 @@ public static class DependencyInjection
 
         services.AddScoped<UserAccountService>();
         services.AddScoped<LawyerLicenceService>();
+        services.AddScoped<LegalLibraryService>();
 
         return services;
     }

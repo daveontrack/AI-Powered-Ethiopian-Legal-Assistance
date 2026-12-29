@@ -31,6 +31,15 @@ public sealed class LegalAssistanceDbContext(DbContextOptions<LegalAssistanceDbC
     /// <summary>Gets the case documents.</summary>
     public DbSet<CaseDocument> CaseDocuments => Set<CaseDocument>();
 
+    /// <summary>Gets the validated legal library sources.</summary>
+    public DbSet<LegalSource> LegalSources => Set<LegalSource>();
+
+    /// <summary>Gets the versions of legal sources.</summary>
+    public DbSet<LegalSourceVersion> LegalSourceVersions => Set<LegalSourceVersion>();
+
+    /// <summary>Gets the articles of legal source versions.</summary>
+    public DbSet<LegalArticle> LegalArticles => Set<LegalArticle>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         ArgumentNullException.ThrowIfNull(modelBuilder);
