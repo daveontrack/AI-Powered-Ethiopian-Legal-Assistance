@@ -109,10 +109,10 @@ export default function PublicChatPage() {
                   {c.title}
                 </button>
                 <div className="flex gap-1">
-                  <Button size="sm" variant="ghost" onClick={() => handleRename(c.id)}>
+                  <Button size="sm" variant="ghost" aria-label="Rename conversation" onClick={() => handleRename(c.id)}>
                     ✎
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => handleDelete(c.id)}>
+                  <Button size="sm" variant="ghost" aria-label="Delete conversation" onClick={() => handleDelete(c.id)}>
                     ✕
                   </Button>
                 </div>
