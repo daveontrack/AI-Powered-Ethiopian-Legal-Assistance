@@ -61,6 +61,8 @@ public sealed class GlobalExceptionHandler(
     private static (int StatusCode, string Title) MapException(Exception exception) => exception switch
     {
         ValidationException => (StatusCodes.Status422UnprocessableEntity, "Validation failed"),
+        NotFoundException => (StatusCodes.Status404NotFound, "Not found"),
+        ConflictException => (StatusCodes.Status409Conflict, "Conflict"),
         DomainException => (StatusCodes.Status400BadRequest, "The request breaks a business rule"),
         BadHttpRequestException badRequest => (badRequest.StatusCode, ReasonPhrases.GetReasonPhrase(badRequest.StatusCode)),
         OperationCanceledException => (StatusCodes.Status499ClientClosedRequest, "The request was cancelled"),

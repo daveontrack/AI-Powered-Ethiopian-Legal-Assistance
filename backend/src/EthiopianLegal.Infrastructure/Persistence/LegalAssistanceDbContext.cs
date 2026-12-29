@@ -13,8 +13,23 @@ public sealed class LegalAssistanceDbContext(DbContextOptions<LegalAssistanceDbC
     /// <summary>Default PostgreSQL schema for foundation tables.</summary>
     public const string Schema = "platform";
 
+    /// <summary>PostgreSQL schema for business tables.</summary>
+    public const string BusinessSchema = "legal";
+
     /// <summary>Gets the audit trail.</summary>
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
+
+    /// <summary>Gets the user profiles.</summary>
+    public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
+
+    /// <summary>Gets the lawyer licence applications.</summary>
+    public DbSet<LawyerLicenceApplication> LawyerLicenceApplications => Set<LawyerLicenceApplication>();
+
+    /// <summary>Gets the legal cases.</summary>
+    public DbSet<LegalCase> LegalCases => Set<LegalCase>();
+
+    /// <summary>Gets the case documents.</summary>
+    public DbSet<CaseDocument> CaseDocuments => Set<CaseDocument>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

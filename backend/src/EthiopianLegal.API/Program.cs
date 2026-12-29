@@ -32,6 +32,7 @@ app.UseSerilogRequestLogging();
 app.UseCors(ServiceCollectionExtensions.FrontendCorsPolicy);
 app.UseRateLimiter();
 app.UseAuthentication();
+app.UseMiddleware<UserProvisioningMiddleware>();
 app.UseAuthorization();
 
 if (!app.Environment.IsDevelopment())

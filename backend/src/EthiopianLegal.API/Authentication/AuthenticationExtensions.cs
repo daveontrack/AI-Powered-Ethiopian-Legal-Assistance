@@ -68,9 +68,11 @@ public static class AuthenticationExtensions
         services.AddAuthorizationBuilder()
             .AddPolicy(AuthorizationPolicies.Authenticated, policy => policy.RequireAuthenticatedUser())
             .AddPolicy(AuthorizationPolicies.Lawyer, policy =>
-                policy.RequireClaim(SupabaseClaimsTransformation.RoleClaimType, "lawyer"))
+                policy.RequireClaim(SupabaseClaimsTransformation.RoleClaimType, "lawyer", "admin", "super_admin"))
             .AddPolicy(AuthorizationPolicies.Admin, policy =>
-                policy.RequireClaim(SupabaseClaimsTransformation.RoleClaimType, "admin", "super_admin"));
+                policy.RequireClaim(SupabaseClaimsTransformation.RoleClaimType, "admin", "super_admin"))
+            .AddPolicy(AuthorizationPolicies.SuperAdmin, policy =>
+                policy.RequireClaim(SupabaseClaimsTransformation.RoleClaimType, "super_admin"));
 
         services.AddScoped<IClaimsTransformation, SupabaseClaimsTransformation>();
         services.AddHttpContextAccessor();

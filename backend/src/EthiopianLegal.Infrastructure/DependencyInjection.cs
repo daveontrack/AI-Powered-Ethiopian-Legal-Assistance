@@ -1,7 +1,9 @@
 using EthiopianLegal.Application.Interfaces;
+using EthiopianLegal.Infrastructure.Auditing;
 using EthiopianLegal.Infrastructure.Configuration;
 using EthiopianLegal.Infrastructure.Persistence;
 using EthiopianLegal.Infrastructure.Persistence.Interceptors;
+using EthiopianLegal.Infrastructure.Persistence.Repositories;
 using EthiopianLegal.Infrastructure.Time;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -61,6 +63,10 @@ public static class DependencyInjection
 
             options.AddInterceptors(provider.GetRequiredService<AuditableEntityInterceptor>());
         });
+
+        services.AddScoped<IUserProfileRepository, UserProfileRepository>();
+        services.AddScoped<ILawyerLicenceRepository, LawyerLicenceRepository>();
+        services.AddScoped<IAuditWriter, AuditWriter>();
 
         services.AddHealthChecks()
             .AddCheck<DatabaseHealthCheck>(

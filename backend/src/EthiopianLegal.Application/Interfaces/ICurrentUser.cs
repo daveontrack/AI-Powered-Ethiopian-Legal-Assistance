@@ -11,4 +11,13 @@ public interface ICurrentUser
 
     /// <summary>Gets a value that indicates whether the caller is authenticated.</summary>
     bool IsAuthenticated { get; }
+
+    /// <summary>Gets the email address from the token email claim.</summary>
+    string? Email { get; }
+
+    /// <summary>Gets the display name from the token claims, when one is present.</summary>
+    string? DisplayName { get; }
+
+    /// <summary>Gets the platform role from the <c>app_metadata</c> claim. Defaults to <c>public</c>.</summary>
+    string Role { get; }
 }

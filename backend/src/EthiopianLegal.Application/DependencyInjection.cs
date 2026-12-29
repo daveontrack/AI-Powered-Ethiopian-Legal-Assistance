@@ -1,3 +1,5 @@
+using EthiopianLegal.Application.Identity;
+using EthiopianLegal.Application.Lawyers;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace EthiopianLegal.Application;
@@ -11,6 +13,9 @@ public static class DependencyInjection
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
         ArgumentNullException.ThrowIfNull(services);
+
+        services.AddScoped<UserAccountService>();
+        services.AddScoped<LawyerLicenceService>();
 
         return services;
     }

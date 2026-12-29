@@ -72,6 +72,397 @@ namespace EthiopianLegal.Infrastructure.Persistence.Migrations
 
                     b.ToTable("audit_entries", "platform");
                 });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.CaseDocument", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CaseId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ChecksumSha256")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FailureReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(260)
+                        .HasColumnType("character varying(260)");
+
+                    b.Property<DateTimeOffset?>("ProcessedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("SizeBytes")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("StorageKey")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UploadedByProfileId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UploadedByProfileId");
+
+                    b.HasIndex("CaseId", "Status");
+
+                    b.ToTable("case_documents", "legal", t =>
+                        {
+                            t.HasCheckConstraint("CK_case_documents_SizeBytes", "\"SizeBytes\" > 0 AND \"SizeBytes\" <= 26214400");
+                        });
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.CaseLegalArea", b =>
+                {
+                    b.Property<Guid>("CaseId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("LegalArea")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.HasKey("CaseId", "LegalArea");
+
+                    b.HasIndex("LegalArea");
+
+                    b.ToTable("case_legal_areas", "legal");
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.CaseRelation", b =>
+                {
+                    b.Property<Guid>("SourceCaseId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TargetCaseId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("SourceCaseId", "TargetCaseId");
+
+                    b.HasIndex("TargetCaseId");
+
+                    b.ToTable("case_relations", "legal", t =>
+                        {
+                            t.HasCheckConstraint("CK_case_relations_DistinctCases", "\"SourceCaseId\" <> \"TargetCaseId\"");
+                        });
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.LawyerLicenceApplication", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ApplicantProfileId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(320)
+                        .HasColumnType("character varying(320)");
+
+                    b.Property<DateOnly>("ExpiryDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("LicenceNumber")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("LicenceType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("ReviewNotes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<DateTimeOffset?>("ReviewedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("ReviewerProfileId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTimeOffset?>("SubmittedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicantProfileId");
+
+                    b.HasIndex("LicenceNumber")
+                        .IsUnique();
+
+                    b.HasIndex("ReviewerProfileId");
+
+                    b.HasIndex("Status", "SubmittedAt");
+
+                    b.ToTable("lawyer_licence_applications", "legal");
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.LegalCase", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("ArchivedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CaseNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("ClientName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)");
+
+                    b.Property<string>("Forum")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Jurisdiction")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("OtherParties")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<Guid>("OwnerProfileId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Side")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Stage")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Jurisdiction", "CaseNumber")
+                        .IsUnique()
+                        .HasFilter("\"CaseNumber\" IS NOT NULL");
+
+                    b.HasIndex("OwnerProfileId", "Status");
+
+                    b.HasIndex("Status", "UpdatedAt");
+
+                    b.ToTable("cases", "legal");
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.UserProfile", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(320)
+                        .HasColumnType("character varying(320)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTimeOffset?>("SuspendedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("SuspensionReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("Status");
+
+                    b.ToTable("user_profiles", "legal");
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.CaseDocument", b =>
+                {
+                    b.HasOne("EthiopianLegal.Domain.Entities.LegalCase", "Case")
+                        .WithMany("Documents")
+                        .HasForeignKey("CaseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EthiopianLegal.Domain.Entities.UserProfile", null)
+                        .WithMany()
+                        .HasForeignKey("UploadedByProfileId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Case");
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.CaseLegalArea", b =>
+                {
+                    b.HasOne("EthiopianLegal.Domain.Entities.LegalCase", "Case")
+                        .WithMany("LegalAreas")
+                        .HasForeignKey("CaseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Case");
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.CaseRelation", b =>
+                {
+                    b.HasOne("EthiopianLegal.Domain.Entities.LegalCase", "SourceCase")
+                        .WithMany("RelatedCases")
+                        .HasForeignKey("SourceCaseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EthiopianLegal.Domain.Entities.LegalCase", "TargetCase")
+                        .WithMany()
+                        .HasForeignKey("TargetCaseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SourceCase");
+
+                    b.Navigation("TargetCase");
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.LawyerLicenceApplication", b =>
+                {
+                    b.HasOne("EthiopianLegal.Domain.Entities.UserProfile", "Applicant")
+                        .WithMany("LicenceApplications")
+                        .HasForeignKey("ApplicantProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EthiopianLegal.Domain.Entities.UserProfile", null)
+                        .WithMany()
+                        .HasForeignKey("ReviewerProfileId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Applicant");
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.LegalCase", b =>
+                {
+                    b.HasOne("EthiopianLegal.Domain.Entities.UserProfile", "Owner")
+                        .WithMany("Cases")
+                        .HasForeignKey("OwnerProfileId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.LegalCase", b =>
+                {
+                    b.Navigation("Documents");
+
+                    b.Navigation("LegalAreas");
+
+                    b.Navigation("RelatedCases");
+                });
+
+            modelBuilder.Entity("EthiopianLegal.Domain.Entities.UserProfile", b =>
+                {
+                    b.Navigation("Cases");
+
+                    b.Navigation("LicenceApplications");
+                });
 #pragma warning restore 612, 618
         }
     }
