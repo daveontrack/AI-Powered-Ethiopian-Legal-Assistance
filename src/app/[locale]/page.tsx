@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Header } from "@/components/layout/header";
@@ -13,15 +14,18 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="container mx-auto flex-1 px-4 py-12">
-        <section className="mb-10 text-center">
+        <section className="mb-10 flex flex-col items-center gap-6 text-center">
+          <Image src="/img2.webp" alt="Legal AI" width={120} height={120} className="rounded-full" />
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("name")}</h1>
           <p className="mt-3 text-muted-foreground">{t("tagline")}</p>
+          <Image src="/img1.png" alt="App icon" width={64} height={64} />
         </section>
 
         <section className="grid gap-6 md:grid-cols-3">
           <Card>
             <CardHeader>
-              <CardTitle>{tNav("dashboard")}</CardTitle>
+              <Image src="/img3.jpg" alt="Lawyer workspace" width={320} height={180} className="rounded-md" />
+              <CardTitle className="mt-2">{tNav("dashboard")}</CardTitle>
               <CardDescription>Lawyer workspace</CardDescription>
             </CardHeader>
             <CardContent>
@@ -36,7 +40,8 @@ export default function HomePage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>{tNav("publicChat")}</CardTitle>
+              <Image src="/img4.jpg" alt="Public legal info" width={320} height={180} className="rounded-md" />
+              <CardTitle className="mt-2">{tNav("publicChat")}</CardTitle>
               <CardDescription>Public module</CardDescription>
             </CardHeader>
             <CardContent>
@@ -51,7 +56,8 @@ export default function HomePage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>{tNav("admin")}</CardTitle>
+              <Image src="/img5.png" alt="Administration" width={320} height={180} className="rounded-md" />
+              <CardTitle className="mt-2">{tNav("admin")}</CardTitle>
               <CardDescription>Administration (web only)</CardDescription>
             </CardHeader>
             <CardContent>
@@ -64,6 +70,10 @@ export default function HomePage() {
             </CardContent>
           </Card>
         </section>
+
+        <div className="mt-12 flex justify-center">
+          <Image src="/chatgpt-image.jpg" alt="Concept" width={600} height={400} className="rounded-lg" />
+        </div>
 
         <p className="mt-12 text-center text-xs text-muted-foreground">{tCommon("disclaimer")}</p>
       </main>
