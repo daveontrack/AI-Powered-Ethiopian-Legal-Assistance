@@ -1,8 +1,8 @@
 namespace EthiopianLegal.Application.Interfaces;
 
 /// <summary>
-/// Describes the authenticated caller. Authentication is added in a later phase;
-/// until then the default implementation reports an anonymous caller.
+/// Describes the authenticated caller. The API implements it from the validated
+/// Supabase access token; it never reads an identity from the request body.
 /// </summary>
 public interface ICurrentUser
 {

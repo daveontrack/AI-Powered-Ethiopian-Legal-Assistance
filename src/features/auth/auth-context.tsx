@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { getSupabaseClient } from "@/lib/supabase/client";
+import { mapSupabaseUser } from "./supabase-user";
 import type { AuthSession, AuthUser, UserRole } from "./types";
 
 const STORAGE_KEY = "mock_auth_session";
@@ -8,6 +10,7 @@ const STORAGE_KEY = "mock_auth_session";
 interface AuthContextValue {
   user: AuthUser | null;
   isLoading: boolean;
+  isMockMode: boolean;
   signIn: (email: string, password: string) => Promise<AuthUser>;
   register: (email: string, password: string, role: UserRole) => Promise<AuthUser>;
   signOut: () => void;
@@ -38,7 +41,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = React.useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
 
+  // Mock mode is the default. Supabase Auth is used only when mocks are off
+  // and both public Supabase settings exist.
+  const supabase = process.env.NEXT_PUBLIC_USE_MOCKS === "false" ? getSupabaseClient() : null;
+  const isMockMode = supabase === null;
+
   React.useEffect(() => {
+    if (supabase) {
+      let active = true;
+
+      void supabase.auth.getSession().then(({ data }) => {
+        if (!active) return;
+        setUser(data.session?.user ? mapSupabaseUser(data.session.user) : null);
+        setIsLoading(false);
+      });
+
+      const { data: subscription } = supabase.auth.onAuthStateChange((_event, session) => {
+        setUser(session?.user ? mapSupabaseUser(session.user) : null);
+      });
+
+      return () => {
+        active = false;
+        subscription.subscription.unsubscribe();
+      };
+    }
+
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -50,37 +77,74 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // ignore
     }
     setIsLoading(false);
-  }, []);
+    return undefined;
+  }, [supabase]);
 
+  const signIn = React.useCallback(
+    async (email: string, password: string) => {
+      if (supabase) {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) {
+          throw new Error(error.message);
+        }
+        if (!data.user) {
+          throw new Error("Sign-in failed. Check your email and password.");
+        }
+        const u = mapSupabaseUser(data.user);
+        setUser(u);
+        return u;
+      }
 
+      // MOCK: no real credential check.
+      const role: UserRole = DEMO_ACCOUNTS[email.toLowerCase()] ?? "public";
+      const u = makeMockUser(email, role);
+      const session: AuthSession = { user: u, token: "mock-token" };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+      setUser(u);
+      return u;
+    },
+    [supabase]
+  );
 
-  const signIn = React.useCallback(async (email: string, _password: string) => {
-    void _password;
-    // MOCK: no real credential check.
-    const role: UserRole = DEMO_ACCOUNTS[email.toLowerCase()] ?? "public";
-    const u = makeMockUser(email, role);
-    const session: AuthSession = { user: u, token: "mock-token" };
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-    setUser(u);
-    return u;
-  }, []);
+  const register = React.useCallback(
+    async (email: string, password: string, role: UserRole) => {
+      if (supabase) {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { data: { requested_role: role } },
+        });
+        if (error) {
+          throw new Error(error.message);
+        }
+        if (!data.user) {
+          throw new Error("Registration failed. Try again.");
+        }
+        const u = mapSupabaseUser(data.user);
+        // A session is missing when email confirmation is required.
+        setUser(data.session ? u : null);
+        return u;
+      }
 
-  const register = React.useCallback(async (email: string, _password: string, role: UserRole) => {
-    void _password;
-    const u = makeMockUser(email, role === "lawyer" ? "lawyer_pending" : role);
-    const session: AuthSession = { user: u, token: "mock-token" };
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-    setUser(u);
-    return u;
-  }, []);
+      const u = makeMockUser(email, role === "lawyer" ? "lawyer_pending" : role);
+      const session: AuthSession = { user: u, token: "mock-token" };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+      setUser(u);
+      return u;
+    },
+    [supabase]
+  );
 
   const signOut = React.useCallback(() => {
+    if (supabase) {
+      void supabase.auth.signOut();
+    }
     window.localStorage.removeItem(STORAGE_KEY);
     setUser(null);
-  }, []);
+  }, [supabase]);
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, signIn, register, signOut }}>
+    <AuthContext.Provider value={{ user, isLoading, isMockMode, signIn, register, signOut }}>
       {children}
     </AuthContext.Provider>
   );

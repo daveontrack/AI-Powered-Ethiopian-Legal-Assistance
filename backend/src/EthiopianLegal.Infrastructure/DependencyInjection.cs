@@ -2,7 +2,6 @@ using EthiopianLegal.Application.Interfaces;
 using EthiopianLegal.Infrastructure.Configuration;
 using EthiopianLegal.Infrastructure.Persistence;
 using EthiopianLegal.Infrastructure.Persistence.Interceptors;
-using EthiopianLegal.Infrastructure.Security;
 using EthiopianLegal.Infrastructure.Time;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -27,7 +26,6 @@ public static class DependencyInjection
         ArgumentNullException.ThrowIfNull(configuration);
 
         services.AddSingleton<IClock, SystemClock>();
-        services.AddScoped<ICurrentUser, AnonymousCurrentUser>();
         services.AddSingleton<AuditableEntityInterceptor>();
 
         services.AddSingleton<IValidateOptions<DatabaseOptions>, DatabaseOptionsValidator>();

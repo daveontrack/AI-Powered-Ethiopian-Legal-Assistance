@@ -1,3 +1,4 @@
+using EthiopianLegal.API.Authentication;
 using EthiopianLegal.API.Extensions;
 using EthiopianLegal.API.Middleware;
 using EthiopianLegal.Application;
@@ -17,6 +18,7 @@ builder.Services.AddStructuredLogging(builder.Configuration);
 // Clean Architecture layers.
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddSupabaseAuthentication(builder.Configuration);
 builder.Services.AddApiServices(builder.Configuration);
 
 var app = builder.Build();
@@ -29,6 +31,8 @@ app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseSerilogRequestLogging();
 app.UseCors(ServiceCollectionExtensions.FrontendCorsPolicy);
 app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
 
 if (!app.Environment.IsDevelopment())
 {

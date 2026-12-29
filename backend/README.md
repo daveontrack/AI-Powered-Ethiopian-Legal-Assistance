@@ -125,6 +125,9 @@ user secrets or environment variables. Environment variables use `__` for nestin
 | `Database__ApplyMigrationsOnStartup` | `false` | run migrations at startup |
 | `Database__CommandTimeoutSeconds` | `30` | command timeout |
 | `Database__MaxRetryCount` | `5` | transient failure retries |
+| `Supabase__Url` | — | Supabase project URL (required) |
+| `Supabase__Audience` | `authenticated` | required token audience |
+| `Supabase__RequireHttpsMetadata` | `true` | require HTTPS for the auth metadata |
 | `RateLimiting__PermitLimit` | `120` | requests per client per window |
 | `RateLimiting__WindowSeconds` | `60` | window length |
 | `Serilog__*` | see appsettings | log levels and sinks |
@@ -187,6 +190,63 @@ that in production; run `database update` as a deployment step.
 The frontend integration spec (`docs/API_INTEGRATION_SPEC.md`) maps to this API by
 setting `NEXT_PUBLIC_API_BASE_URL=http://localhost:5080/api/v1` and using paths such as
 `/auth/sign-in`. Those endpoints do not exist yet.
+
+## Authentication and authorization (Supabase Auth)
+
+Supabase handles sign-in, sign-up, password reset and token refresh. The API never
+issues tokens; it validates Supabase access tokens and enforces roles.
+
+- Validation: JWT bearer with the project OpenID Connect metadata
+  (`{Supabase:Url}/auth/v1/.well-known/openid-configuration`), audience
+  `authenticated`, issuer checked. Tokens are signed with ES256 keys from the
+  project JWKS.
+- Role source: `app_metadata.role` in the token. `user_metadata` is ignored because
+  users can change it themselves. Allowed roles: `public`, `lawyer_pending`,
+  `lawyer`, `admin`, `super_admin`.
+- Policies: `Authenticated` (any signed-in user), `Lawyer` (`role == lawyer`),
+  `Admin` (`role == admin` or `super_admin`). Apply them with
+  `[Authorize(Policy = AuthorizationPolicies.Admin)]`.
+- Identity: `ICurrentUser` reads `sub` and the role from the validated token. The API
+  never takes a user id from the request body.
+- Errors: 401 and 403 return ProblemDetails with `WWW-Authenticate` on 401.
+
+Set the role from the Supabase dashboard (Authentication → Users → app_metadata) or
+with the Admin API:
+
+```bash
+curl -X PUT "https://<project>.supabase.co/auth/v1/admin/users/<user-id>" \
+  -H "apikey: <service-role-key>" \
+  -H "Authorization: Bearer <service-role-key>" \
+  -H "Content-Type: application/json" \
+  -d '{"app_metadata":{"role":"lawyer"}}'
+```
+
+Endpoint: `GET /api/v1/auth/me` (requires a token) returns id, email, role and token
+expiry. Send the token as `Authorization: Bearer <access_token>`.
+
+### Supabase database connections
+
+Supabase publishes two ways to reach PostgreSQL:
+
+- Direct: `db.<project>.supabase.co:5432` (IPv6 only for newer projects).
+- Pooler: `<pooler-host>:5432` with username `postgres.<project-ref>` (IPv4, session
+  mode). Use this on networks without IPv6, for example
+  `aws-1-ap-south-1.pooler.supabase.com`.
+
+Example connection string for this project:
+
+```text
+Host=aws-1-ap-south-1.pooler.supabase.com;Port=5432;Database=postgres;Username=postgres.<project-ref>;Password=<db-password>;SSL Mode=Require
+```
+
+Run migrations against it:
+
+```bash
+ConnectionStrings__DefaultConnection="<connection string>" \
+  dotnet tool run dotnet-ef database update \
+  --project src/EthiopianLegal.Infrastructure \
+  --startup-project src/EthiopianLegal.Infrastructure
+```
 
 ## Security foundations
 

@@ -19,7 +19,7 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 export default function SignInPage() {
-  const { signIn } = useAuth();
+  const { signIn, isMockMode } = useAuth();
   const locale = useLocale();
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
@@ -43,8 +43,8 @@ export default function SignInPage() {
               : `/${locale}`;
       // eslint-disable-next-line react-hooks/immutability
       window.location.href = dest;
-    } catch {
-      setError("Sign-in failed (mock).");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Sign-in failed. Try again.");
     }
   }
 
@@ -52,7 +52,11 @@ export default function SignInPage() {
     <Card className="w-full max-w-md">
       <CardHeader>
         <CardTitle>Sign in</CardTitle>
-        <CardDescription>Mock authentication. Demo accounts: lawyer@example.com, admin@example.com, superadmin@example.com, pending@example.com.</CardDescription>
+        <CardDescription>
+          {isMockMode
+            ? "Demo mode. Accounts: lawyer@example.com, admin@example.com, superadmin@example.com, pending@example.com."
+            : "Sign in with your email and password."}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">

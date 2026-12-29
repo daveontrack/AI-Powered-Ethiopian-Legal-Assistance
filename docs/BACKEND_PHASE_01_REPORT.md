@@ -295,3 +295,52 @@ phase and was left untouched.
 No real personal, case or legal data was added. Tests use synthetic values only. The
 only persisted foundation table is an empty audit trail (`platform.audit_entries`),
 which stores no private data by itself.
+
+## Addendum — Supabase Auth and database (added after the report review)
+
+Supabase Auth is now wired into the API and the frontend.
+
+Backend (`EthiopianLegal.API`):
+
+- `Authentication/AuthenticationExtensions.cs` — JWT bearer validation against the
+  Supabase OpenID Connect metadata, 401/403 ProblemDetails, policies (`Authenticated`,
+  `Lawyer`, `Admin`), `ICurrentUser` from the token.
+- `Authentication/SupabaseClaimsTransformation.cs` — reads `app_metadata.role` (never
+  `user_metadata`).
+- `Authentication/HttpContextCurrentUser.cs`, `Configuration/SupabaseOptions.cs`,
+  `Configuration/SupabaseOptionsValidator.cs`, `Controllers/AuthController.cs`
+  (`GET /api/v1/auth/me`), `Controllers/AuthUserResponse.cs`.
+- Packages: `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16;
+  `Microsoft.Bcl.Cryptography` pinned to 10.0.16 (fixes NU1903 advisory
+  GHSA-jhxf-6qff-p2jg).
+- Configuration: `Supabase__Url`, `Supabase__Audience`, `Supabase__RequireHttpsMetadata`.
+
+Frontend:
+
+- `src/lib/supabase/client.ts` — public browser client from
+  `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+- `src/features/auth/supabase-user.ts` — maps Supabase users and roles.
+- `src/features/auth/auth-context.tsx` — uses Supabase Auth when
+  `NEXT_PUBLIC_USE_MOCKS=false`; mock mode stays the default.
+- `src/app/[locale]/(auth)/auth/sign-in/page.tsx` — shows server error messages and
+  adapts the description to the mode.
+- Package: `@supabase/supabase-js` 2.121.0.
+
+Database:
+
+- Migration `20261229122709_InitialFoundation` was applied to the Supabase project
+  through the IPv4 pooler `aws-1-ap-south-1.pooler.supabase.com:5432` (the direct
+  `db.<project>.supabase.co` host is IPv6-only and unreachable from the build machine).
+  `platform.audit_entries` and `platform.__ef_migrations_history` now exist.
+
+Verification after the addendum:
+
+- `dotnet build` — succeeded, 0 warnings.
+- `dotnet test` — 19 unit + 25 integration passed.
+- `npx tsc --noEmit` — passed.
+- `npm test` — 22 passed (5 files).
+- `npx eslint src` — 0 errors; one pre-existing warning (`react-hooks/incompatible-library`
+  in `case-form.tsx`).
+
+Known limits: sign-in and sign-up were not exercised against a real Supabase user
+(no confirmed test user was created), and email-confirmation flows still need UI work.
