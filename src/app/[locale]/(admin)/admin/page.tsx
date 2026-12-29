@@ -25,7 +25,7 @@ export default function AdminDashboardPage() {
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">Administration dashboard (mock)</h1>
         <div className="flex justify-center">
-          <Image src="/chatgpt-image.jpg" alt="Administration" width={200} height={200} className="rounded-lg object-contain" />
+          <Image src="/chatgpt-image.jpg" alt="Administration" width={120} height={120} className="rounded-lg object-contain" />
         </div>
         <p className="text-sm text-muted-foreground">
           Aggregate information only. No private case contents or private chats.

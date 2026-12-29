@@ -18,7 +18,7 @@ export default function AdminLibraryPage() {
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Legal library management (mock)</h1>
         <div className="flex justify-center">
-          <Image src="/chatgpt-image.jpg" alt="Legal library" width={200} height={200} className="rounded-lg object-contain" />
+          <Image src="/chatgpt-image.jpg" alt="Legal library" width={120} height={120} className="rounded-lg object-contain" />
         </div>
           <Button>Upload source</Button>
         </div>

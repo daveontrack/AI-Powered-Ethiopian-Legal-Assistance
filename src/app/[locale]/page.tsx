@@ -72,7 +72,7 @@ export default function HomePage() {
         </section>
 
         <div className="mt-12 flex justify-center">
-          <Image src="/chatgpt-image.jpg" alt="Concept" width={600} height={400} className="rounded-lg" />
+          <Image src="/chatgpt-image.jpg" alt="Concept" width={400} height={267} className="rounded-lg" />
         </div>
 
         <p className="mt-12 text-center text-xs text-muted-foreground">{tCommon("disclaimer")}</p>

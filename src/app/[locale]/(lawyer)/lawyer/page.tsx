@@ -52,7 +52,7 @@ export default function LawyerDashboardPage() {
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">{tNav("dashboard")}</h1>
         <div className="flex justify-center">
-          <Image src="/img5.png" alt="Lady Justice" width={200} height={360} className="rounded-lg object-contain" />
+          <Image src="/img5.png" alt="Lady Justice" width={120} height={216} className="rounded-lg object-contain opacity-80" />
         </div>
 
         <div className="grid gap-4 md:grid-cols-4">

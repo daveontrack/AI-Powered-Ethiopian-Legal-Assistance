@@ -92,7 +92,7 @@ export default function PublicChatPage() {
     <Protected roles={["public", "lawyer", "lawyer_pending", "admin", "super_admin"]}>
       <div className="space-y-4">
         <div className="flex justify-center">
-          <Image src="/img4.jpg" alt="Public legal assistance" width={320} height={180} className="rounded-lg object-cover" />
+          <Image src="/img4.jpg" alt="Public legal assistance" width={240} height={135} className="rounded-lg object-cover" />
         </div>
         <LegalDisclaimer />
 

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 
 import { useState } from "react";
 import { Protected } from "@/features/auth/protected";
@@ -27,9 +26,7 @@ export default function DraftingPage() {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Legal document drafting (mock)</h1>
-        <div className="flex justify-center">
-          <Image src="/img3.jpg" alt="Drafting" width={320} height={200} className="rounded-lg object-cover" />
-        </div>
+
           <Button>Save draft</Button>
         </div>
         <p className="text-sm text-muted-foreground">

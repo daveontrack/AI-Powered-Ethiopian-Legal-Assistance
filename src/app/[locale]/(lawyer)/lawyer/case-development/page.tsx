@@ -13,7 +13,7 @@ export default function CaseDevelopmentPage() {
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">AI-assisted case development (mock)</h1>
         <div className="flex justify-center">
-          <Image src="/img3.jpg" alt="Law and AI" width={320} height={200} className="rounded-lg object-cover" />
+          <Image src="/img3.jpg" alt="Law and AI" width={240} height={150} className="rounded-lg object-cover" />
         </div>
         <p className="text-sm text-amber-700">
           AI-generated suggestions are assistance only and subject to lawyer review.

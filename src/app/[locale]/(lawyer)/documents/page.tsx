@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 
 import { useState } from "react";
 import { Protected } from "@/features/auth/protected";
@@ -23,9 +22,7 @@ export default function DocumentsPage() {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Document library (mock)</h1>
-        <div className="flex justify-center">
-          <Image src="/img3.jpg" alt="Document analysis" width={320} height={200} className="rounded-lg object-cover" />
-        </div>
+
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
               <Button>Upload document</Button>
