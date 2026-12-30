@@ -69,6 +69,14 @@ public static class DependencyInjection
         services.AddScoped<ILegalLibraryRepository, LegalLibraryRepository>();
         services.AddScoped<ICaseRepository, CaseRepository>();
         services.AddScoped<IDocumentRepository, DocumentRepository>();
+        services.AddScoped<IEvidenceRepository, EvidenceRepository>();
+        services.AddScoped<IResearchRepository, ResearchRepository>();
+        services.AddScoped<IDraftingRepository, DraftingRepository>();
+        services.AddScoped<IAppointmentRepository, AppointmentRepository>();
+        services.AddScoped<ITaskRepository, TaskRepository>();
+        services.AddScoped<IContactRepository, ContactRepository>();
+        services.AddScoped<INotificationRepository, NotificationRepository>();
+        services.AddScoped<ISystemConfigurationRepository, SystemConfigurationRepository>();
         services.AddScoped<IAuditWriter, AuditWriter>();
 
         services.AddHealthChecks()

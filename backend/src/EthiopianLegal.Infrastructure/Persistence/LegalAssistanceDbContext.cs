@@ -34,6 +34,48 @@ public sealed class LegalAssistanceDbContext(DbContextOptions<LegalAssistanceDbC
     /// <summary>Gets the validated legal library sources.</summary>
     public DbSet<LegalSource> LegalSources => Set<LegalSource>();
 
+    // Evidence
+    public DbSet<EvidenceRecord> EvidenceRecords => Set<EvidenceRecord>();
+    public DbSet<EvidenceFile> EvidenceFiles => Set<EvidenceFile>();
+    public DbSet<EvidenceMetadata> EvidenceMetadataItems => Set<EvidenceMetadata>();
+    public DbSet<EvidencePermission> EvidencePermissions => Set<EvidencePermission>();
+    public DbSet<EvidenceChainOfCustody> EvidenceChainOfCustodyItems => Set<EvidenceChainOfCustody>();
+    public DbSet<EvidenceActivity> EvidenceActivities => Set<EvidenceActivity>();
+
+    // Research
+    public DbSet<ResearchProject> ResearchProjects => Set<ResearchProject>();
+    public DbSet<ResearchQuery> ResearchQueries => Set<ResearchQuery>();
+    public DbSet<ResearchSession> ResearchSessions => Set<ResearchSession>();
+    public DbSet<ResearchResult> ResearchResults => Set<ResearchResult>();
+    public DbSet<SavedReference> SavedReferences => Set<SavedReference>();
+
+    // Drafting
+    public DbSet<DraftDocument> DraftDocuments => Set<DraftDocument>();
+    public DbSet<DraftVersion> DraftVersions => Set<DraftVersion>();
+    public DbSet<DraftTemplate> DraftTemplates => Set<DraftTemplate>();
+
+    // Appointments
+    public DbSet<Appointment> Appointments => Set<Appointment>();
+    public DbSet<AppointmentParticipant> AppointmentParticipants => Set<AppointmentParticipant>();
+    public DbSet<AvailabilitySlot> AvailabilitySlots => Set<AvailabilitySlot>();
+
+    // Tasks
+    public DbSet<TaskItem> Tasks => Set<TaskItem>();
+    public DbSet<TaskAssignment> TaskAssignments => Set<TaskAssignment>();
+    public DbSet<TaskActivity> TaskActivities => Set<TaskActivity>();
+
+    // Contacts
+    public DbSet<Contact> Contacts => Set<Contact>();
+    public DbSet<ContactNote> ContactNotes => Set<ContactNote>();
+
+    // Notifications
+    public DbSet<Notification> Notifications => Set<Notification>();
+    public DbSet<NotificationPreference> NotificationPreferences => Set<NotificationPreference>();
+
+    // Admin
+    public DbSet<SystemConfiguration> SystemConfigurations => Set<SystemConfiguration>();
+    public DbSet<ConfigurationChange> ConfigurationChanges => Set<ConfigurationChange>();
+
     /// <summary>Gets the versions of legal sources.</summary>
     public DbSet<LegalSourceVersion> LegalSourceVersions => Set<LegalSourceVersion>();
 
