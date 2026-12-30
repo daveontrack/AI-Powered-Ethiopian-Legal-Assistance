@@ -217,6 +217,9 @@ public sealed class UserAccountServiceTests
             SaveCount++;
             return Task.CompletedTask;
         }
+
+        public Task<(IReadOnlyList<UserProfile> Items, int TotalCount)> ListAsync(int skip, int take, CancellationToken cancellationToken = default) =>
+            Task.FromResult<(IReadOnlyList<UserProfile>, int)>((Items.Skip(skip).Take(take).ToList(), Items.Count));
     }
 
     private sealed class FakeAuditWriter : IAuditWriter

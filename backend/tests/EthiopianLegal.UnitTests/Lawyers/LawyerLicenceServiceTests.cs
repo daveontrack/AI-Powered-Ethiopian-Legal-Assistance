@@ -273,6 +273,9 @@ public sealed class LawyerLicenceServiceTests
         }
 
         public Task SaveChangesAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+
+        public Task<(IReadOnlyList<UserProfile> Items, int TotalCount)> ListAsync(int skip, int take, CancellationToken cancellationToken = default) =>
+            Task.FromResult<(IReadOnlyList<UserProfile>, int)>((Items.Skip(skip).Take(take).ToList(), Items.Count));
     }
 
     private sealed class FakeLicenceRepository : ILawyerLicenceRepository

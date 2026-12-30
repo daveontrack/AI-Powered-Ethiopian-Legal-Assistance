@@ -1,3 +1,6 @@
+using EthiopianLegal.Application.Admin;
+using EthiopianLegal.Application.Cases;
+using EthiopianLegal.Application.Documents;
 using EthiopianLegal.Application.Identity;
 using EthiopianLegal.Application.Lawyers;
 using EthiopianLegal.Application.Library;
@@ -18,6 +21,9 @@ public static class DependencyInjection
         services.AddScoped<UserAccountService>();
         services.AddScoped<LawyerLicenceService>();
         services.AddScoped<LegalLibraryService>();
+        services.AddScoped<CaseService>();
+        services.AddScoped<DocumentService>();
+        services.AddScoped<AdminUserService>();
 
         return services;
     }

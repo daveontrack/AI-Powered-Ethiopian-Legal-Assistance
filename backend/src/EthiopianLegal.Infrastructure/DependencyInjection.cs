@@ -67,6 +67,8 @@ public static class DependencyInjection
         services.AddScoped<IUserProfileRepository, UserProfileRepository>();
         services.AddScoped<ILawyerLicenceRepository, LawyerLicenceRepository>();
         services.AddScoped<ILegalLibraryRepository, LegalLibraryRepository>();
+        services.AddScoped<ICaseRepository, CaseRepository>();
+        services.AddScoped<IDocumentRepository, DocumentRepository>();
         services.AddScoped<IAuditWriter, AuditWriter>();
 
         services.AddHealthChecks()

@@ -13,6 +13,9 @@ public interface IUserProfileRepository
     /// <summary>Adds a new profile to the store.</summary>
     Task AddAsync(UserProfile profile, CancellationToken cancellationToken = default);
 
+    /// <summary>Returns one page of profiles.</summary>
+    Task<(IReadOnlyList<UserProfile> Items, int TotalCount)> ListAsync(int skip, int take, CancellationToken cancellationToken = default);
+
     /// <summary>Saves pending changes.</summary>
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
 }
