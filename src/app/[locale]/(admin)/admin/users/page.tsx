@@ -1,21 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Protected } from "@/features/auth/protected";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { mockAdminUsers } from "@/mocks/data";
+import { listAdminUsers } from "@/services/admin.service";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export default function AdminUsersPage() {
   const [query, setQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [users, setUsers] = useState<any[]>([]);
 
-  const filtered = mockAdminUsers.filter((u) => {
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const data = await listAdminUsers();
+      if (active) setUsers(data);
+    })();
+    return () => { active = false; };
+  }, []);
+
+  const filtered = users.filter((u) => {
     const q = query.toLowerCase();
     const matchQ = !q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q);
     const matchRole = roleFilter === "all" || u.role === roleFilter;

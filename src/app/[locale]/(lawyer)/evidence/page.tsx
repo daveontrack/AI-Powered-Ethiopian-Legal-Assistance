@@ -1,7 +1,7 @@
 "use client";
 
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Protected } from "@/features/auth/protected";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { mockEvidence } from "@/mocks/data";
+import { listEvidence } from "@/services/evidence.service";
 import { mockDocuments } from "@/mocks/data";
 
 const witnesses = [
@@ -19,6 +19,17 @@ const witnesses = [
 
 export default function EvidencePage() {
   const [open, setOpen] = useState(false);
+  const [evidence, setEvidence] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const data = await listEvidence();
+      if (active) { setEvidence(data); setLoading(false); }
+    })();
+    return () => { active = false; };
+  }, []);
   return (
     <Protected roles={["lawyer", "admin", "super_admin"]}>
       <div className="space-y-6">
@@ -67,7 +78,7 @@ export default function EvidencePage() {
             <CardTitle>Evidence list</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
-            {mockEvidence.map((e) => (
+            {evidence.map((e) => (
               <div key={e.id} className="flex items-center justify-between rounded-md border p-2 text-sm">
                 <div>
                   <p className="font-medium">{e.title}</p>

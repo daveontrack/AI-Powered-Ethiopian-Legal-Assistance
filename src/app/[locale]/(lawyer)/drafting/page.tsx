@@ -1,13 +1,13 @@
 "use client";
 
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Protected } from "@/features/auth/protected";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { mockDrafts } from "@/mocks/data";
+import { listDrafts } from "@/services/drafting.service";
 
 const templates = [
   { id: "tpl1", name: "Demonstration template A (mock)" },
@@ -21,6 +21,18 @@ const versions = [
 
 export default function DraftingPage() {
   const [template, setTemplate] = useState("tpl1");
+  const [drafts, setDrafts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const data = await listDrafts();
+      if (active) { setDrafts(data); setLoading(false); }
+    })();
+    return () => { active = false; };
+  }, []);
+
   return (
     <Protected roles={["lawyer", "admin", "super_admin"]}>
       <div className="space-y-6">
@@ -101,7 +113,7 @@ export default function DraftingPage() {
             <CardTitle>Saved drafts (mock)</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
-            {mockDrafts.map((d) => (
+            {drafts.map((d) => (
               <div key={d.id} className="flex items-center justify-between text-sm">
                 <span>{d.title}</span>
                 <Badge variant="outline">{d.status}</Badge>

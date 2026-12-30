@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Protected } from "@/features/auth/protected";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { mockResearch } from "@/mocks/data";
+import { listResearchProjects } from "@/services/research.service";
 
 const savedHistory = [
   { id: "s1", query: "tenancy eviction notice", at: "2026-12-28" },
@@ -19,6 +19,17 @@ export default function ResearchPage() {
   const [jurisdiction, setJurisdiction] = useState("all");
   const [area, setArea] = useState("all");
   const [language, setLanguage] = useState("all");
+  const [projects, setProjects] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const data = await listResearchProjects();
+      if (active) { setProjects(data); setLoading(false); }
+    })();
+    return () => { active = false; };
+  }, []);
 
   return (
     <Protected roles={["lawyer", "admin", "super_admin"]}>
@@ -68,7 +79,7 @@ export default function ResearchPage() {
           <Button>Search</Button>
         </div>
 
-        {mockResearch.map((r) => (
+        {projects.map((r) => (
           <Card key={r.id}>
             <CardHeader>
               <CardTitle className="text-lg">{r.query}</CardTitle>

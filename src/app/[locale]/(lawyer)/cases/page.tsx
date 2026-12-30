@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Protected } from "@/features/auth/protected";
 import { Link } from "@/i18n/navigation";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { mockCases } from "@/mocks/cases";
+import { listCases } from "@/services/cases.service";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 const PAGE_SIZE = 5;
@@ -19,9 +19,25 @@ export default function CasesPage() {
   const [jurisdictionFilter, setJurisdictionFilter] = useState("all");
   const [sortBy, setSortBy] = useState("updatedAt");
   const [page, setPage] = useState(1);
+  const [cases, setCases] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const data = await listCases();
+      if (active) {
+        setCases(data);
+        setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filtered = useMemo(() => {
-    let list = [...mockCases];
+    let list = [...cases];
     if (query.trim()) {
       const q = query.toLowerCase();
       list = list.filter(
