@@ -9,7 +9,17 @@
     "status": "partial"
   },
   "justicedao/ipfs_ethiopia_laws_ir/bm25_documents/train": {
-    "offset": 28550,
-    "total": 99540
+    "offset": 35950,
+    "total": 99540,
+    "status": "partial"
+  },
+  "justicedao/ipfs_ethiopia_laws_ir/bm25_keyword_index/train": {
+    "offset": 170,
+    "total": 170,
+    "status": "completed"
+  },
+  "justicedao/ipfs_ethiopia_laws_ir/bm25_postings/train": {
+    "offset": 275500,
+    "total": 695331
   }
 }
